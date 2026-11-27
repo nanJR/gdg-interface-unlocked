@@ -1,0 +1,31 @@
+# Design note: GDG on Campus RVCE
+
+**Interface Unlocked entry, by Rohan N K (solo).** Pages: Home, Events (with an event detail page), Team. Phone layouts for every page, and both light and dark themes.
+
+## Idea: soft neo-brutalism
+A student developer club should feel handmade and friendly, not corporate. So the site uses 2px outlines, flat offset shadows and pill shapes, which is the "neo-brutalist" look. It's toned down with pastel fills, rounded corners and generous spacing so it stays calm to read. The `{ }` braces around every heading are the one signature element: they say "developers" without needing a picture.
+
+## Colour with a job
+The four Google colours are used consistently, and each one means something:
+**blue = Workshop, red = Hackathon, yellow = Talk, green = Study Jam.** The same colour follows an event everywhere: the hero deck, filter chips, tags, cards, the timeline and the detail page. Bright colours are only used for shapes and borders. Text always sits on a pastel fill or the page surface, and every pair passes WCAG AA contrast. Dark mode is a real charcoal theme with pastel accents, not an inverted copy.
+
+## Structure
+- **Home:** official logo and welcome, a hero with a shuffling four-card event deck ("Next up" + Register), upcoming events, **four development verticals**, the latest recap, a journey timeline, and community links.
+- **Events:** search, type chips (which can be deep-linked with `?type=`), and an Upcoming/Past toggle. All results use the same card.
+- **Team:** a playful "core_team.exe" dialog, then members grouped by team.
+- **One card component** is reused across all three pages, so the site feels like one system.
+- **Phones** get a bottom tab bar instead of a hamburger menu, because there are only three pages and thumbs reach the bottom of the screen.
+
+## Motion (Material easing, ~0.3s hovers, transform/opacity only)
+1. **Intro.** Four dots drop in and bounce, then stretch into the four pills of the GDG mark, and the official logo fades in. It's under 1.5s, plays once per session, and a tap or any key skips it. People who prefer reduced motion never see it.
+2. **Hero deck.** This is the only thing that moves by itself. It can be paused, it pauses on hover, focus and in hidden tabs, and it stays still under reduced motion.
+3. **Vertical guides.** As each vertical scrolls into view, a large translucent shape (braces for Web, a phone for App, a sparkle for AI/ML, a cloud for Cloud) glides in from a screen edge to the empty side of the text. As you scroll past, it shrinks, drifts to a corner and fades out. It's tied to scroll position, sits behind the text at ≤16% opacity (less on phones), ignores clicks, and is turned off under reduced motion. These shapes are original drawings. We used no product logos, so nothing implies an official Google product.
+
+## Accessibility
+Skip link, visible 3px focus rings, every control at least 48px tall, alt text on logos, decorative shapes hidden from screen readers, `aria-current` on navigation, and reduced-motion support throughout. axe-core reports zero WCAG 2.1 A/AA violations on every page in both themes. Tested at 320, 360, 390, 768, 1024, 1440, 1920 and 2560px with no horizontal scrolling.
+
+## Rules we followed
+Official GDG logo used unaltered (colour in light mode, dark-background version in dark mode, outlined version in the header). The RVCE logo appears only as a small "Hosted at" mark in the footer. The footer says the site is not an official Google product. Fonts, icons and logos are credited. All data is sample data, and there is no backend, analytics, RSVP counter or comments.
+
+## Built with
+Next.js 15 (static export), React 19, Tailwind CSS 4, lucide-react, and Google Sans Flex and Google Sans Code (SIL OFL), deployed on Vercel.

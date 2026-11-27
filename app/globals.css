@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ----------
+   Four Google colours appear in three roles:
+   - solid:  flat shapes, borders, dots (never behind body text)
+   - fill:   pastel card/tag backgrounds
+   - on:     text placed on a fill (AA contrast checked)
+   - text:   accent text on the page surface
+*/
+:root {
+  --bg: #f3f6fc;
+  --surface: #ffffff;
+  --surface-2: #eef2f9;
+  --ink: #1f1f1f;
+  --muted: #474b51;
+  --line: #1f1f1f;
+  --line-soft: #c4c7cc;
+  --shadow: rgba(31, 31, 31, 0.16);
+  --focus: #0b57d0;
+
+  --primary: #0b57d0;
+  --on-primary: #ffffff;
+
+  --blue: #4285f4;
+  --red: #ea4335;
+  --yellow: #fbbc04;
+  --green: #34a853;
+
+  --blue-fill: #d3e3fd;
+  --red-fill: #fad2cf;
+  --yellow-fill: #feefc3;
+  --green-fill: #ceead6;
+
+  --blue-on: #0842a0;
+  --red-on: #8c1d18;
+  --yellow-on: #5c4300;
+  --green-on: #0d5223;
+
+  --blue-text: #0b57d0;
+  --red-text: #b3261e;
+  --yellow-text: #7a5900;
+  --green-text: #146c2e;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #131416;
+  --surface: #1e1f22;
+  --surface-2: #26282c;
+  --ink: #e8eaed;
+  --muted: #bdc1c6;
+  --line: #8e9196;
+  --line-soft: #3c3f44;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --focus: #a8c7fa;
+
+  --primary: #a8c7fa;
+  --on-primary: #062e6f;
+
+  /* same pastels, now used as accents on charcoal */
+  --blue-fill: #a8c7fa;
+  --red-fill: #f2b8b5;
+  --yellow-fill: #fde293;
+  --green-fill: #a8dab5;
+
+  --blue-on: #062e6f;
+  --red-on: #601410;
+  --yellow-on: #3d2e00;
+  --green-on: #07361a;
+
+  --blue-text: #a8c7fa;
+  --red-text: #f2b8b5;
+  --yellow-text: #fde293;
+  --green-text: #a8dab5;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-g-blue: var(--blue);
+  --color-g-red: var(--red);
+  --color-g-yellow: var(--yellow);
+  --color-g-green: var(--green);
+  --font-sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, monospace;
+  --shadow-soft: 3px 4px 0 0 var(--shadow);
+  --shadow-lift: 5px 7px 0 0 var(--shadow);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+/* accent helpers: set --a-* once, children read them */
+.acc-blue { --a-solid: var(--blue); --a-fill: var(--blue-fill); --a-on: var(--blue-on); --a-text: var(--blue-text); }
+.acc-red { --a-solid: var(--red); --a-fill: var(--red-fill); --a-on: var(--red-on); --a-text: var(--red-text); }
+.acc-yellow { --a-solid: var(--yellow); --a-fill: var(--yellow-fill); --a-on: var(--yellow-on); --a-text: var(--yellow-text); }
+.acc-green { --a-solid: var(--green); --a-fill: var(--green-fill); --a-on: var(--green-on); --a-text: var(--green-text); }
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* the one signature element: curly braces */
+.brace {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--a-solid, var(--blue));
+}
+
+/* Soft neo-brutal hover: lift and grow the shadow (transform only) */
+.lift {
+  transition: transform 0.3s var(--ease-standard), box-shadow 0.3s var(--ease-standard);
+}
+@media (hover: hover) {
+  .lift:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lift); }
+}
+.lift:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 0 var(--shadow); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lift:hover { transform: none; }
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+}
+.skip-link:focus { top: 1rem; }
+
+.filled .brace { color: var(--a-on); opacity: 0.75; }
+
+/* ---------- Welcome headline ---------- */
+.welcome-word { display: inline-flex; white-space: nowrap; font-size: clamp(2.8rem, 13vw, 8rem); }
+.welcome-word + .welcome-word { margin-left: 0.3em; }
+.welcome-letter {
+  display: inline-block;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--c);
+  transition: transform 0.3s var(--ease-standard);
+  animation: letter-in 0.6s var(--ease-enter) both;
+  animation-delay: calc(var(--i) * 60ms + 150ms);
+}
+@media (hover: hover) {
+  .welcome-letter:hover { transform: translateY(-6px); }
+}
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.welcome-lead { animation: lead-in 0.5s var(--ease-enter) both; }
+@keyframes lead-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-letter, .welcome-lead { animation: none; }
+  .welcome-letter:hover { transform: none; }
+}
+
+/* ---------- First-load intro ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+  background: var(--bg);
+  /* failsafe: if scripts never run, get out of the way */
+  animation: intro-failsafe 0.3s 2.4s forwards;
+}
+.no-intro .intro { display: none; }
+.intro-hint {
+  position: absolute; bottom: calc(2rem + env(safe-area-inset-bottom));
+  font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted);
+}
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+.intro-playing body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .intro, .guide-layer { display: none !important; } }
