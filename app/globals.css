@@ -235,8 +235,9 @@ summary::-webkit-details-marker { display: none; }
 /* Layers during a sweep (bottom to top): sky (page background) -> sun/moon -> page content.
    The page's own background is made transparent while sweeping, so the big translucent
    sun/moon passes *behind* the content and in front of the sky. */
-:root { --cel: clamp(260px, 48vmin, 560px); }
-#celestial, #sky { display: none; }
+/* Sizes and the sun's path, as centre points in viewport units. */
+:root { --orb: clamp(150px, 24vmin, 260px); --set: cubic-bezier(0.55, 0.05, 0.8, 0.7); }
+#sun, #moon, #sky { display: none; }
 .theme-sweeping, .theme-sweeping body { background: transparent !important; }
 /* capture the content (body) on a transparent layer instead of the opaque root snapshot.
    A very tall <body> snapshot gets clipped by the browser once you scroll far down, so for the length of
@@ -250,56 +251,81 @@ html.sweep-frame body::-webkit-scrollbar { display: none; }
   display: block; position: fixed; inset: 0; z-index: -2; background-color: var(--bg);
   view-transition-name: sky;
 }
-.theme-sweeping #celestial {
+.theme-sweeping #sun, .theme-sweeping #moon {
   display: block; position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none;
-  width: var(--cel); height: var(--cel);
-  transform: translate(calc(-1 * var(--cel)), 30vh);
-  opacity: 0.42;
-  view-transition-name: celestial;
+  width: var(--orb); height: var(--orb); opacity: 0.5;
+  transform: translate(-200vw, 0);
 }
+.theme-sweeping #sun { view-transition-name: sun; }
+.theme-sweeping #moon { view-transition-name: moon; opacity: 0.55; }
 
+/* bottom to top: sky (page colour) -> sun and moon -> page content, so they pass behind the text */
 html.theme-sweeping::view-transition-group(sky) { z-index: 0; animation: none; }
-html.theme-sweeping::view-transition-group(celestial) { z-index: 1; }
+html.theme-sweeping::view-transition-group(sun),
+html.theme-sweeping::view-transition-group(moon) { z-index: 1; }
 html.theme-sweeping::view-transition-group(page) { z-index: 2; animation: none; }
 html.theme-sweeping::view-transition-old(sky) { animation: none; mix-blend-mode: normal; }
-/* the old page is wiped away exactly where the new one appears, so the two never show on top of each other
-   (the page layer is transparent, so without this both themes' text and logos would overlap mid-sweep) */
-html.theme-sweeping::view-transition-old(page) {
-  animation: sky-wipe-old 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) both; mix-blend-mode: normal;
-}
-@keyframes sky-wipe-old {
-  from { clip-path: inset(0 0 0 0); }
-  to { clip-path: inset(0 0 0 100%); }
-}
-html.theme-sweeping::view-transition-new(sky),
-html.theme-sweeping::view-transition-new(page) {
-  animation: sky-wipe 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) both; mix-blend-mode: normal;
-}
-@keyframes sky-wipe {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-/* The sun/moon rises from the lower left and parks with its centre on the top-right corner of the
-   screen, so half of it is visible, at the moment the wipe completes. It holds there briefly and fades. */
-html.theme-sweeping::view-transition-group(celestial) {
+html.theme-sweeping::view-transition-old(sun),
+html.theme-sweeping::view-transition-old(moon) { display: none; }
+html.theme-sweeping::view-transition-new(sun),
+html.theme-sweeping::view-transition-new(moon) { animation: none; }
+/* the old page is clipped away exactly where the new one appears, so the two themes never overlap */
+html.theme-sweeping::view-transition-old(page),
+html.theme-sweeping::view-transition-new(page),
+html.theme-sweeping::view-transition-new(sky) { mix-blend-mode: normal; }
+
+/* ----- To dark: sunset. The sun sets along an arc from the upper right, down past the right-hand
+   margin and off the bottom-right corner; night falls from the top of the page as it sinks. ----- */
+html[data-sweep="dark"]::view-transition-group(sun) {
   animation:
-    sky-x 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) both,
-    sky-y 1.3s cubic-bezier(0.25, 0.6, 0.45, 1) both;
+    sun-x 1.4s cubic-bezier(0.25, 0.55, 0.45, 1) both,
+    sun-y 1.4s var(--set) both,
+    orb-in 0.3s ease-out both;
 }
-html.theme-sweeping::view-transition-old(celestial) { display: none; }
-html.theme-sweeping::view-transition-new(celestial) { animation: sky-park 1.85s linear both; }
-@keyframes sky-x {
-  from { translate: calc(-1 * var(--cel) / 2) 0; }
-  to { translate: calc(100vw - var(--cel) / 2) 0; }
+html[data-sweep="dark"]::view-transition-new(sky),
+html[data-sweep="dark"]::view-transition-new(page) { animation: night-in 1.4s var(--set) both; }
+html[data-sweep="dark"]::view-transition-old(page) { animation: night-out 1.4s var(--set) both; }
+/* once the sun is past the dots, the moon drops in from above, settles, holds and fades */
+html[data-sweep="dark"]::view-transition-group(moon) { animation: moon-drop 2.3s linear both; }
+
+/* ----- To light: sunrise, the same arc played backwards. The moon lifts away, the sun climbs back
+   up from the bottom-right corner, and daylight rises up the page with it, then the sun fades. ----- */
+html[data-sweep="light"]::view-transition-group(moon) { animation: moon-lift 0.7s cubic-bezier(0.4, 0, 1, 1) both; }
+html[data-sweep="light"]::view-transition-group(sun) {
+  animation:
+    sun-x 1.4s cubic-bezier(0.25, 0.55, 0.45, 1) 0.2s reverse both,
+    sun-y 1.4s var(--set) 0.2s reverse both,
+    orb-fade 2.3s linear both;
 }
-@keyframes sky-y {
-  from { transform: translateY(calc(72vh - var(--cel) / 2)); }
-  to { transform: translateY(0); }
+html[data-sweep="light"]::view-transition-new(sky),
+html[data-sweep="light"]::view-transition-new(page) { animation: day-in 1.4s cubic-bezier(0.2, 0.3, 0.45, 0.95) 0.2s both; }
+html[data-sweep="light"]::view-transition-old(page) { animation: day-out 1.4s cubic-bezier(0.2, 0.3, 0.45, 0.95) 0.2s both; }
+
+@keyframes sun-x {
+  from { translate: calc(71vw - var(--orb) / 2) 0; }
+  to { translate: calc(106vw - var(--orb) / 2) 0; }
 }
-@keyframes sky-park {
-  0%, 72% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes sun-y {
+  from { transform: translateY(calc(16vh - var(--orb) / 2)); }
+  to { transform: translateY(calc(118vh)); }
 }
+@keyframes orb-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes orb-fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes moon-drop {
+  0%, 38% { transform: translate(calc(82vw - var(--orb) / 2), calc(-1.2 * var(--orb))); opacity: 1;
+            animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.08); }
+  68% { transform: translate(calc(82vw - var(--orb) / 2), calc(30vh - var(--orb) / 2)); opacity: 1; }
+  84% { transform: translate(calc(82vw - var(--orb) / 2), calc(30vh - var(--orb) / 2)); opacity: 1; }
+  100% { transform: translate(calc(82vw - var(--orb) / 2), calc(30vh - var(--orb) / 2)); opacity: 0; }
+}
+@keyframes moon-lift {
+  from { transform: translate(calc(82vw - var(--orb) / 2), calc(30vh - var(--orb) / 2)); }
+  to { transform: translate(calc(82vw - var(--orb) / 2), calc(-1.2 * var(--orb))); }
+}
+@keyframes night-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes night-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); } }
+@keyframes day-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes day-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
 
 /* the welcome heading animates once per page load (Intro adds .welcome-played) */
 .welcome-played .welcome-letter, .welcome-played .welcome-half.welcome-letter, .welcome-played .welcome-lead { animation: none; }
