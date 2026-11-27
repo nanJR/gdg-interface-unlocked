@@ -61,7 +61,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <dl className="mt-8 grid gap-3 sm:grid-cols-3">
           {[
             { Icon: CalendarDays, k: "Date", v: sameDay ? fmtLongDate(e.start) : `${fmtLongDate(e.start)} to ${fmtLongDate(e.end)}` },
-            { Icon: Clock, k: "Time", v: `${fmtTime(e.start)} to ${fmtTime(e.end)} IST` },
+            { Icon: Clock, k: "Time", v: `${fmtTime(e.start)} to ${fmtTime(e.end)}${sameDay ? "" : " next day"} IST` },
             { Icon: ModeIcon, k: e.mode === "Online" ? "Where (online)" : "Venue", v: e.venue },
           ].map(({ Icon, k, v }) => (
             <div key={k} className="rounded-2xl border-2 border-[var(--a-on)] p-4">
