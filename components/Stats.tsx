@@ -6,9 +6,9 @@ import type { Accent } from "@/lib/data";
    scrolls into view. Screen readers and reduced-motion visitors get the final numbers. */
 const stats: { n: number; label: string; accent: Accent }[] = [
   { n: 25, label: "Events conducted", accent: "blue" },
-  { n: 420, label: "Team members", accent: "green" },
+  { n: 400, label: "Team members", accent: "green" },
   { n: 6, label: "Bootcamps", accent: "yellow" },
-  { n: 7, label: "Awards", accent: "red" },
+  { n: 5, label: "Awards", accent: "red" },
 ];
 const DURATION = 1400;
 
