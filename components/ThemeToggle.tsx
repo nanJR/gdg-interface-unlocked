@@ -13,7 +13,7 @@ import { createPortal, flushSync } from "react-dom";
  *   wipe that follows the sun/moon. Browsers without it get the sun/moon pass
  *   with the swap at the halfway point. Reduced motion: instant switch.
  */
-const DURATION = 1200;
+const DURATION = 1300;
 
 type DocWithVT = Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
 
@@ -22,27 +22,33 @@ function Celestial({ kind }: { kind: "sun" | "moon" | null }) {
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
   return createPortal(
-    <div id="celestial" aria-hidden>
-      {kind === "sun" && (
-        <svg viewBox="0 0 120 120" className="size-full">
-          <g stroke="#F9AB00" strokeWidth="7" strokeLinecap="round">
-            {Array.from({ length: 8 }, (_, i) => {
-              const a = (i * Math.PI) / 4;
-              return <line key={i} x1={60 + Math.cos(a) * 40} y1={60 + Math.sin(a) * 40} x2={60 + Math.cos(a) * 54} y2={60 + Math.sin(a) * 54} />;
-            })}
-          </g>
-          <circle cx="60" cy="60" r="28" fill="#FBBC04" />
-          <circle cx="60" cy="60" r="28" fill="none" stroke="#F9AB00" strokeWidth="3" />
-        </svg>
-      )}
-      {kind === "moon" && (
-        <svg viewBox="0 0 120 120" className="size-full">
-          <path d="M78 20a42 42 0 1 0 22 62A34 34 0 0 1 78 20z" fill="#FDE293" />
-          <path d="M24 26l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FDE293" opacity=".9" />
-          <circle cx="104" cy="30" r="3" fill="#FDE293" opacity=".8" />
-        </svg>
-      )}
-    </div>,
+    <>
+      <div id="sky" aria-hidden />
+      <div id="celestial" aria-hidden>
+        {kind === "sun" && (
+          <svg viewBox="0 0 120 120" className="size-full">
+            <defs>
+              <radialGradient id="sun-fill" cx="42%" cy="40%" r="60%">
+                <stop offset="0" stopColor="#FFE29A" />
+                <stop offset="1" stopColor="#FFC15E" />
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="58" fill="url(#sun-fill)" />
+          </svg>
+        )}
+        {kind === "moon" && (
+          <svg viewBox="0 0 120 120" className="size-full">
+            <defs>
+              <radialGradient id="moon-fill" cx="40%" cy="40%" r="65%">
+                <stop offset="0" stopColor="#F4F5F7" />
+                <stop offset="1" stopColor="#C9CDD3" />
+              </radialGradient>
+            </defs>
+            <path d="M78 4a58 58 0 1 0 38 86A48 48 0 0 1 78 4z" fill="url(#moon-fill)" />
+          </svg>
+        )}
+      </div>
+    </>,
     document.body,
   );
 }
@@ -89,9 +95,9 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         const el = document.getElementById("celestial");
         const anim = el?.animate(
           [
-            { transform: "translate(-140px, 34vh)" },
-            { transform: "translate(calc(50vw - 60px), 6vh)" },
-            { transform: "translate(calc(100vw + 20px), 34vh)" },
+            { transform: "translate(calc(-1 * var(--cel)), calc(70vh - var(--cel) / 2))" },
+            { transform: "translate(calc(50vw - var(--cel) / 2), calc(30vh - var(--cel) / 2))" },
+            { transform: "translate(100vw, calc(70vh - var(--cel) / 2))" },
           ],
           { duration: DURATION, easing: "cubic-bezier(0.45, 0.05, 0.55, 0.95)" },
         );

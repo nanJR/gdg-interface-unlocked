@@ -243,19 +243,35 @@ summary::-webkit-details-marker { display: none; }
 .theme-btn { background: #2b2d31; border-color: #ffffff; color: #fde293; box-shadow: 0 0 0 2px #1f1f1f, var(--shadow-soft); }
 .dark .theme-btn { background: #fde293; border-color: #1e1f22; color: #5c4300; box-shadow: 0 0 0 2px #8e9196, var(--shadow-soft); }
 
-#celestial { display: none; }
+/* Layers during a sweep (bottom to top): sky (page background) -> sun/moon -> page content.
+   The page's own background is made transparent while sweeping, so the big translucent
+   sun/moon passes *behind* the content and in front of the sky. */
+:root { --cel: clamp(260px, 48vmin, 560px); }
+#celestial, #sky { display: none; }
+.theme-sweeping, .theme-sweeping body { background: transparent !important; }
+/* capture the content (body) on a transparent layer instead of the opaque root snapshot */
+:root.theme-sweeping { view-transition-name: none; }
+.theme-sweeping body { view-transition-name: page; }
+.theme-sweeping #sky {
+  display: block; position: fixed; inset: 0; z-index: -2; background: var(--bg);
+  view-transition-name: sky;
+}
 .theme-sweeping #celestial {
-  display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
-  width: clamp(84px, 11vw, 132px); height: clamp(84px, 11vw, 132px);
-  transform: translate(-140px, 34vh);
+  display: block; position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none;
+  width: var(--cel); height: var(--cel);
+  transform: translate(calc(-1 * var(--cel)), 30vh);
+  opacity: 0.42;
   view-transition-name: celestial;
-  filter: drop-shadow(0 0 18px rgba(251, 188, 4, 0.55));
 }
 
-/* the new theme is wiped in from left to right, tracking the sun/moon */
-html.theme-sweeping::view-transition-old(root) { animation: none; }
-html.theme-sweeping::view-transition-new(root) {
-  animation: sky-wipe 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;
+html.theme-sweeping::view-transition-group(sky) { z-index: 0; animation: none; }
+html.theme-sweeping::view-transition-group(celestial) { z-index: 1; }
+html.theme-sweeping::view-transition-group(page) { z-index: 2; animation: none; }
+html.theme-sweeping::view-transition-old(sky),
+html.theme-sweeping::view-transition-old(page) { animation: none; mix-blend-mode: normal; }
+html.theme-sweeping::view-transition-new(sky),
+html.theme-sweeping::view-transition-new(page) {
+  animation: sky-wipe 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) both; mix-blend-mode: normal;
 }
 @keyframes sky-wipe {
   from { clip-path: inset(0 100% 0 0); }
@@ -263,17 +279,17 @@ html.theme-sweeping::view-transition-new(root) {
 }
 html.theme-sweeping::view-transition-group(celestial) {
   animation:
-    sky-x 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) both,
-    sky-y 1.2s linear both;
+    sky-x 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) both,
+    sky-y 1.3s linear both;
 }
 html.theme-sweeping::view-transition-old(celestial) { display: none; }
 html.theme-sweeping::view-transition-new(celestial) { animation: none; }
 @keyframes sky-x {
-  from { translate: calc(-1 * clamp(84px, 11vw, 132px) / 2) 0; }
-  to { translate: calc(100vw - clamp(84px, 11vw, 132px) / 2) 0; }
+  from { translate: calc(-1 * var(--cel) / 2) 0; }
+  to { translate: calc(100vw - var(--cel) / 2) 0; }
 }
 @keyframes sky-y {
-  0% { transform: translateY(36vh); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
-  50% { transform: translateY(8vh); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
-  100% { transform: translateY(36vh); }
+  0% { transform: translateY(calc(70vh - var(--cel) / 2)); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  50% { transform: translateY(calc(30vh - var(--cel) / 2)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  100% { transform: translateY(calc(70vh - var(--cel) / 2)); }
 }
