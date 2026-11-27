@@ -1,10 +1,44 @@
 # GDG on Campus RVCE: website redesign
 
-Entry for **Interface Unlocked** (GDG RVCE UI challenge). Three pages, Home, Events and Team, with phone layouts, light and dark themes, and sample content only.
+My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pages (Home, Events and Team) plus an event detail page. Every page has a phone layout and both light and dark themes.
 
-- Live site: https://gdg-interface-unlocked.vercel.app/
-- Design note: [DESIGN-NOTE.md](./DESIGN-NOTE.md)
-- Screenshots: [`docs/screenshots`](./docs/screenshots)
+- **Live site:** https://gdg-interface-unlocked.vercel.app/
+- **Design note:** [DESIGN-NOTE.md](./DESIGN-NOTE.md) (one page)
+- **Screenshots:** [`docs/screenshots`](./docs/screenshots)
+
+| Home | Events | Team |
+| --- | --- | --- |
+| ![Home, light](docs/screenshots/home-desktop-light.png) | ![Events, light](docs/screenshots/events-desktop-light.png) | ![Team, light](docs/screenshots/team-desktop-light.png) |
+| ![Home, dark](docs/screenshots/home-desktop-dark.png) | ![Events, dark](docs/screenshots/events-desktop-dark.png) | ![Team, dark](docs/screenshots/team-desktop-dark.png) |
+
+| Phone: Home | Phone: Events | Phone: Event detail | Phone: Team |
+| --- | --- | --- | --- |
+| ![Home on a phone](docs/screenshots/home-phone-light.png) | ![Events on a phone](docs/screenshots/events-phone-light.png) | ![Event detail on a phone, dark](docs/screenshots/event-phone-dark.png) | ![Team on a phone, dark](docs/screenshots/team-phone-dark.png) |
+
+## What's on each page
+
+- **Home**
+  - An intro animation that plays once per session.
+  - A `<GDG RVCE>` welcome heading framed by the two halves of the official mark. Click the letters G, D and G to make them tilt, and click the last G to see it shake itself awake.
+  - A shuffling "Next up" event deck.
+  - Upcoming events.
+  - A stats strip that counts up.
+  - The eight club verticals, with scroll-linked guide shapes.
+  - The latest recap and a journey timeline.
+  - An FAQ.
+  - Links to the chapter page, Instagram, LinkedIn and GitHub.
+- **Events**
+  - Search, plus type filter chips (Workshop, Hackathon, Talk and Study Jam) that can be linked to directly with `?type=`.
+  - An Upcoming/Past toggle.
+  - An event detail page with an "Add to calendar" (.ics) download.
+- **Team:** a "core_team.exe" dialog, then members grouped by team, with avatars in the official GDG on Campus photo frames.
+- **Everywhere**
+  - **Theme switch:** the site opens in your system theme. Switching sends a sun or moon across the screen.
+  - **Page changes:** they zoom out and slide like a phone's app switcher.
+  - **Bottom tab bar on phones.**
+  - **Background shapes on wide screens:** quiet, see-through shapes fill the side margins. Some are little terminal windows typing club commands, and some are line doodles from the GDG brand guide.
+
+Event venues are Civil Seminar Hall and MCA Seminar Hall at RVCE. The event names, dates, people and stats are sample data.
 
 ## Run it
 
@@ -12,17 +46,40 @@ Entry for **Interface Unlocked** (GDG RVCE UI challenge). Three pages, Home, Eve
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # static export to ./out
+npm start       # serve ./out locally
 ```
 
-Stack: Next.js 15 (static export), React 19, Tailwind CSS 4, lucide-react. No backend, no analytics, no tracking.
+**Stack:** Next.js 15 (static export), React 19, Tailwind CSS 4, TypeScript and lucide-react. There is no backend, no analytics, no tracking and no cookies. Pushing to `main` deploys to Vercel.
+
+## Where things live
+
+| Path | What it is |
+| --- | --- |
+| `app/` | The pages: `page.tsx` (Home), `events/`, `events/[slug]/`, `team/`, and the global styles in `globals.css` |
+| `lib/data.ts` | All sample content in one place: events, team, verticals |
+| `components/EventCard.tsx`, `ui.tsx` | The one card component, plus the tags, buttons and headings used on every page |
+| `components/EventDeck.tsx` | The shuffling hero deck (pausable, still under reduced motion) |
+| `components/Welcome.tsx` | The `<GDG RVCE>` heading and the clickable letter tilts |
+| `components/Backdrop.tsx` | Background shapes in the side margins (terminals and brand-guide doodles) |
+| `components/Verticals.tsx` | The eight verticals and their scroll-linked guide shapes |
+| `components/ThemeToggle.tsx` | The sun/moon theme sweep (View Transitions API) |
+| `components/RouteTransitions.tsx` | App-switcher page changes and the travelling nav pill |
+| `components/Intro.tsx`, `Stats.tsx`, `Faq.tsx`, `TypeTitle.tsx` | The intro, the count-up stats, the FAQ and the typed Team title |
+
+## Accessibility
+
+- **Navigation:** a skip link, visible focus rings, `aria-current` on the nav, and every control at least 48px tall.
+- **Images and shapes:** alt text on logos, and decorative shapes are hidden from screen readers.
+- **Motion:** with reduced motion turned on, nothing moves by itself. The intro, theme sweep, page transitions and background animations are all switched off.
+- **Testing:** axe-core reports zero WCAG 2.1 A/AA violations on every page in both themes. Pages were checked from 320px to 2560px wide with no sideways scrolling.
 
 ## Credits
 
-- **GDG logo and photo frames:** Google Developer Groups / GDG on Campus brand assets and brand guide, used unaltered. The member avatar frames are the guide's "Photo Frames" template with the sample photo area left empty for initials.
-- **RVCE logo:** RV College of Engineering, used unaltered in the footer only ("Hosted at").
+- **GDG logo and photo frames:** Google Developer Groups / GDG on Campus brand assets and brand guide, used unaltered. The member avatar frames are the guide's "Photo Frames" template, with the sample photo area left empty for initials. The background line doodles follow the shapes in the same brand guide.
+- **RVCE logo:** RV College of Engineering. It is used unaltered in the footer only ("Hosted at").
 - **Type:** Google Sans Flex and Google Sans Code via Google Fonts (SIL Open Font License 1.1).
 - **Icons:** Lucide (ISC License), including the Instagram, LinkedIn and GitHub marks on Home.
-- **Illustrations:** the vertical icons, scroll guides, intro animation and sun/moon theme sweep were drawn for this project.
-- **Built with:** Next.js, React, Tailwind CSS. Hosted on Vercel.
+- **Illustrations:** the vertical icons, terminal windows, scroll guides, intro animation and sun/moon theme sweep were drawn for this project. The terminal frame's blue-violet-red gradient is a nod to command-line tools like the Gemini CLI. No product logo is used.
+- **Built with:** Next.js, React and Tailwind CSS. Hosted on Vercel.
 
-GDG on Campus RVCE is an independent student community. This site is not an official Google product. All names, events and links are sample data.
+GDG on Campus RVCE is an independent student community, and this site is not an official Google product. Our activities and the opinions expressed here should in no way be linked to Google, the corporation.
