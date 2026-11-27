@@ -3,7 +3,7 @@
 **Interface Unlocked entry, by Rohan N K (solo).** Pages: Home, Events (with an event detail page), Team. Phone layouts for every page, and both light and dark themes.
 
 ## Idea: soft neo-brutalism
-A student developer club should feel handmade and friendly, not corporate. So the site uses 2px outlines, flat offset shadows and pill shapes, which is the "neo-brutalist" look. It's toned down with pastel fills, rounded corners and generous spacing so it stays calm to read. The `{ }` braces around every heading are the one signature element: they say "developers" without needing a picture.
+A student developer club should feel handmade and friendly, not corporate. So the site uses 2px outlines, flat offset shadows and pill shapes, which is the "neo-brutalist" look. It's toned down with pastel fills, rounded corners and generous spacing so it stays calm to read. The `{ }` braces around each page's main title are the signature element. They say "developers" without needing a picture, and they appear only once per page so they keep their impact.
 
 ## Colour with a job
 The four Google colours are used consistently, and each one means something:
