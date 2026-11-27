@@ -15,6 +15,10 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
 | --- | --- | --- | --- |
 | ![Home on a phone](docs/screenshots/home-phone-light.png) | ![Events on a phone](docs/screenshots/events-phone-light.png) | ![Event detail on a phone, dark](docs/screenshots/event-phone-dark.png) | ![Team on a phone, dark](docs/screenshots/team-phone-dark.png) |
 
+| Sunset into dark mode | The moon drops in | Sunrise back to light |
+| --- | --- | --- |
+| ![The sun setting past the right-hand margin while night falls down the page](docs/screenshots/theme-sunset.png) | ![The crescent moon settled beside the welcome heading](docs/screenshots/theme-moon.png) | ![The sun rising from the left while daylight sweeps across](docs/screenshots/theme-sunrise.png) |
+
 ## What's on each page
 
 - **Home**
@@ -36,7 +40,7 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
   - **Theme switch:** the site opens in your system theme. Switching to dark plays a sunset (the sun sinks off the bottom-right corner, night falls down the page and the moon drops in), and switching back plays a sunrise from the left.
   - **Page changes:** they zoom out and slide like a phone's app switcher.
   - **Bottom tab bar on phones.**
-  - **Background shapes on wide screens:** quiet, see-through shapes fill the side margins. Some are little terminal windows typing club commands, and some are line doodles from the GDG brand guide.
+  - **Background shapes on wide screens:** quiet, see-through shapes fill the side margins. Some are little terminal windows typing club commands, and some are line doodles from the GDG brand guide. Each one has a tiny, slow animation of its own, and they lean away from your cursor just a little.
 
 Event venues are the Civil, MCA, Chemical and ETE Seminar Halls at RVCE. The event names, dates, people and stats are sample data.
 
@@ -62,7 +66,7 @@ npm start       # serve ./out locally
 | `components/Welcome.tsx` | The `<GDG RVCE>` heading and the clickable letter tilts |
 | `components/Backdrop.tsx` | Background shapes in the side margins (terminals and brand-guide doodles) |
 | `components/Verticals.tsx` | The eight verticals and their scroll-linked guide shapes |
-| `components/ThemeToggle.tsx` | The sun/moon theme sweep (View Transitions API) |
+| `components/ThemeToggle.tsx` | The sunset/sunrise theme switch (View Transitions API, animations in `globals.css`) |
 | `components/RouteTransitions.tsx` | App-switcher page changes and the travelling nav pill |
 | `components/Intro.tsx`, `Stats.tsx`, `Faq.tsx`, `TypeTitle.tsx` | The intro, the count-up stats, the FAQ and the typed Team title |
 
@@ -78,7 +82,7 @@ npm start       # serve ./out locally
 - **RVCE logo:** RV College of Engineering. It is used unaltered in the footer only ("Hosted at").
 - **Type:** Google Sans Flex and Google Sans Code via Google Fonts (SIL Open Font License 1.1).
 - **Icons:** Lucide (ISC License), including the Instagram, LinkedIn and GitHub marks on Home.
-- **Illustrations:** the vertical icons, terminal windows, scroll guides, intro animation and sun/moon theme sweep were drawn for this project. The terminal frame's blue-violet-red gradient is a nod to command-line tools like the Gemini CLI. No product logo is used.
+- **Illustrations:** the vertical icons, terminal windows, scroll guides, intro animation and sunset/sunrise theme switch were drawn for this project. The terminal frame's blue-violet-red gradient is a nod to command-line tools like the Gemini CLI. No product logo is used.
 - **Built with:** Next.js, React and Tailwind CSS. Hosted on Vercel.
 
 GDG on Campus RVCE is an independent student community, and this site is not an official Google product. Our activities and the opinions expressed here should in no way be linked to Google, the corporation.
