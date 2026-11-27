@@ -1,53 +1,97 @@
 "use client";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { verticals, type Vertical } from "@/lib/data";
-import { SectionHeading, Tag } from "./ui";
+import { SectionHeading } from "./ui";
 
-/* ---------- Guide shapes: original flat drawings, one per vertical (no product logos) ---------- */
+/* ---------- Guide shapes: original flat icons in the four Google colours, one per vertical (no product logos) ---------- */
+const B = "var(--blue)", R = "var(--red)", Y = "var(--yellow)", G = "var(--green)";
 export function GuideShape({ id, className = "" }: { id: Vertical["id"]; className?: string }) {
+  const gid = `spark${useId().replace(/:/g, "")}`;
+  const svg = (children: React.ReactNode) => (
+    <svg aria-hidden viewBox="0 0 200 200" className={className}>{children}</svg>
+  );
   switch (id) {
-    case "web": // the site's signature braces
-      return (
-        <svg aria-hidden viewBox="0 0 200 200" className={className}>
-          <g fill="none" stroke="var(--yellow)" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M74 30c-20 0-26 8-26 24v22c0 14-8 24-22 24 14 0 22 10 22 24v22c0 16 6 24 26 24" />
-            <path d="M126 30c20 0 26 8 26 24v22c0 14 8 24 22 24-14 0-22 10-22 24v22c0 16-6 24-26 24" />
-          </g>
-        </svg>
+    case "dev": // braces with a blinking-cursor bar
+      return svg(
+        <g fill="none" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round">
+          <path stroke={B} d="M70 30c-20 0-26 8-26 24v22c0 14-8 24-22 24 14 0 22 10 22 24v22c0 16 6 24 26 24" />
+          <path stroke={R} d="M130 30c20 0 26 8 26 24v22c0 14 8 24 22 24-14 0-22 10-22 24v22c0 16-6 24-26 24" />
+          <path stroke={G} d="M88 128h28" />
+          <path stroke={Y} d="M90 72l22 22-22 22" />
+        </g>,
       );
-    case "app": // rounded phone outline
-      return (
-        <svg aria-hidden viewBox="0 0 200 200" className={className}>
-          <rect x="52" y="14" width="96" height="172" rx="22" fill="none" stroke="var(--green)" strokeWidth="14" />
-          <rect x="84" y="28" width="32" height="8" rx="4" fill="var(--green)" />
-          <circle cx="100" cy="166" r="7" fill="var(--green)" />
-        </svg>
+    case "cp": // trophy
+      return svg(
+        <g>
+          <path fill="none" stroke={B} strokeWidth="14" strokeLinecap="round" d="M58 50H34c0 30 14 46 36 50" />
+          <path fill="none" stroke={R} strokeWidth="14" strokeLinecap="round" d="M142 50h24c0 30-14 46-36 50" />
+          <path fill={Y} d="M56 28h88v52a44 44 0 0 1-88 0z" />
+          <rect x="88" y="122" width="24" height="30" rx="6" fill={Y} />
+          <rect x="56" y="150" width="88" height="24" rx="12" fill={G} />
+        </g>,
       );
-    case "ai": // four-point sparkle, blue blending into red
-      return (
-        <svg aria-hidden viewBox="0 0 200 200" className={className}>
+    case "ai": // four-point sparkle
+      return svg(
+        <g>
           <defs>
-            <linearGradient id="g-spark" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stopColor="var(--blue)" />
-              <stop offset="1" stopColor="var(--red)" />
+            <linearGradient id={gid} x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stopColor={B} />
+              <stop offset="1" stopColor={R} />
             </linearGradient>
           </defs>
-          <path
-            d="M100 8C106 62 138 94 192 100C138 106 106 138 100 192C94 138 62 106 8 100C62 94 94 62 100 8Z"
-            fill="url(#g-spark)"
-          />
-        </svg>
+          <path d="M92 16C97 66 124 93 174 98C124 103 97 130 92 180C87 130 60 103 10 98C60 93 87 66 92 16Z" fill={`url(#${gid})`} />
+          <path d="M160 18C162 34 170 42 186 44C170 46 162 54 160 70C158 54 150 46 134 44C150 42 158 34 160 18Z" fill={Y} />
+        </g>,
       );
-    case "cloud":
-      return (
-        <svg aria-hidden viewBox="0 0 200 200" className={className}>
-          <path
-            d="M56 150h92a34 34 0 0 0 4-68 48 48 0 0 0-92-10 40 40 0 0 0-4 78z"
-            fill="var(--red)"
-          />
-        </svg>
+    case "cloud": // cloud built from four overlapping circles
+      return svg(
+        <g>
+          <circle cx="70" cy="112" r="38" fill={B} />
+          <circle cx="108" cy="86" r="48" fill={R} />
+          <circle cx="146" cy="118" r="32" fill={Y} />
+          <rect x="34" y="112" width="144" height="40" rx="20" fill={G} />
+        </g>,
+      );
+    case "security": // two-tone shield with a keyhole
+      return svg(
+        <g>
+          <path d="M100 18L36 42v50c0 44 28 76 64 90z" fill={B} />
+          <path d="M100 18l64 24v50c0 44-28 76-64 90z" fill={G} />
+          <circle cx="100" cy="88" r="18" fill={Y} />
+          <path d="M92 98h16l6 36H86z" fill={Y} />
+        </g>,
+      );
+    case "research": // magnifier over a little molecule
+      return svg(
+        <g>
+          <circle cx="84" cy="84" r="54" fill="none" stroke={B} strokeWidth="16" />
+          <path d="M124 124l46 46" stroke={R} strokeWidth="22" strokeLinecap="round" />
+          <path d="M66 96l18-26 20 30" fill="none" stroke={G} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="66" cy="96" r="10" fill={Y} />
+          <circle cx="84" cy="70" r="10" fill={G} />
+          <circle cx="104" cy="100" r="10" fill={R} />
+        </g>,
+      );
+    case "oss": // branch and merge graph
+      return svg(
+        <g>
+          <path d="M60 40v120M60 120c0-34 80-26 80-60" fill="none" stroke={G} strokeWidth="14" strokeLinecap="round" />
+          <circle cx="60" cy="40" r="20" fill={B} />
+          <circle cx="60" cy="160" r="20" fill={R} />
+          <circle cx="140" cy="56" r="20" fill={Y} />
+        </g>,
+      );
+    case "ops": // calendar with a check
+      return svg(
+        <g>
+          <rect x="26" y="40" width="148" height="136" rx="22" fill={B} />
+          <path d="M26 62a22 22 0 0 1 22-22h104a22 22 0 0 1 22 22v18H26z" fill={R} />
+          <rect x="62" y="22" width="14" height="34" rx="7" fill={Y} />
+          <rect x="124" y="22" width="14" height="34" rx="7" fill={Y} />
+          <path d="M70 126l22 22 40-44" fill="none" stroke={G} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+        </g>,
       );
   }
 }
@@ -148,14 +192,14 @@ export function Verticals() {
             ref={(el) => { guides.current[i] = el; }}
             className="absolute left-1/2 top-1/2 -ml-[min(36vw,260px)] -mt-[min(36vw,260px)] size-[min(72vw,520px)] opacity-0 will-change-transform"
           >
-            <GuideShape id={v.id} className="size-full" />
+            <GuideShape id={v.id} className="guide-float size-full" />
           </div>
         ))}
       </div>
 
       <SectionHeading id="verticals-title" eyebrow="// Pick a Track" title="Our verticals" accent="green" />
       <p className="-mt-2 mb-4 max-w-2xl text-muted sm:text-lg">
-        Four tracks, each with its own mentors, starter projects and events. Start anywhere. Switching is encouraged.
+        Eight verticals, each with its own mentors, projects and events. Start anywhere, and switching is encouraged.
       </p>
 
       <ol className="space-y-6 md:space-y-0">
@@ -163,14 +207,13 @@ export function Verticals() {
           <li
             key={v.id}
             ref={(el) => { items.current[i] = el; }}
-            className={`acc-${v.accent} flex md:min-h-[78vh] md:items-center ${i % 2 ? "md:justify-end" : ""}`}
+            className={`acc-${v.accent} flex md:min-h-[62vh] md:items-center ${i % 2 ? "md:justify-end" : ""}`}
           >
             <article className="w-full max-w-xl border-l-4 border-[var(--a-solid)] py-6 pl-5 md:py-10 md:pl-8">
               <div className="mb-3 flex items-center gap-3">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border-2 border-line bg-[var(--a-fill)]">
-                  <GuideShape id={v.id} className="size-8" />
+                <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border-2 border-line bg-surface shadow-soft">
+                  <GuideShape id={v.id} className="icon-float size-11" />
                 </span>
-                <Tag accent={v.accent}>Vertical 0{i + 1}</Tag>
               </div>
               <h3 className="text-3xl font-bold tracking-tight md:text-5xl">
                 {v.title}
@@ -184,12 +227,14 @@ export function Verticals() {
                   </li>
                 ))}
               </ul>
-              <Link
-                href={`/events/${v.starter.slug}`}
-                className="mt-3 inline-block py-3 font-semibold underline decoration-[var(--a-solid)] decoration-2 underline-offset-4"
-              >
-                Start with: {v.starter.label} <ArrowRight aria-hidden className="inline size-4 align-[-2px]" />
-              </Link>
+              {v.starter && (
+                <Link
+                  href={`/events/${v.starter.slug}`}
+                  className="mt-3 inline-block py-3 font-semibold underline decoration-[var(--a-solid)] decoration-2 underline-offset-4"
+                >
+                  Start with: {v.starter.label} <ArrowRight aria-hidden className="inline size-4 align-[-2px]" />
+                </Link>
+              )}
             </article>
           </li>
         ))}

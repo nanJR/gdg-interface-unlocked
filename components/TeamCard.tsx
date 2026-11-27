@@ -2,20 +2,19 @@ import { ArrowUpRight } from "lucide-react";
 import { Card } from "./ui";
 import type { Member } from "@/lib/data";
 
-const shapes = ["rounded-full", "rounded-[14px]", "rounded-[50%_50%_14px_50%]"];
-
-export function TeamCard({ m, i }: { m: Member; i: number }) {
+/* eslint-disable @next/next/no-img-element */
+export function TeamCard({ m }: { m: Member; i?: number }) {
   const initials = m.name.split(" ").map((p) => p[0]).slice(0, 2).join("");
   const id = `m-${m.name.replace(/\s+/g, "-").toLowerCase()}`;
   return (
     <Card as="article" accent={m.accent} interactive aria-labelledby={id} className="flex h-full flex-col p-5 pt-7">
       <div className="mb-4 flex items-center gap-4">
-        {/* sample-content avatar: initials on a flat Google-colour shape */}
-        <span
-          aria-hidden
-          className={`flex size-20 shrink-0 items-center justify-center border-2 border-line bg-[var(--a-fill)] text-2xl font-extrabold text-[var(--a-on)] transition-[border-radius] duration-300 group-hover/card:rounded-[24px] ${shapes[i % shapes.length]}`}
-        >
-          {initials}
+        {/* sample-content avatar: initials inside the official GDG on Campus photo frame (brand guide template) */}
+        <span aria-hidden className="relative size-20 shrink-0 min-[360px]:size-24 sm:size-28 overflow-hidden rounded-xl border-2 border-line">
+          <span className="absolute inset-[8%] flex items-center justify-center bg-surface pl-[6%] pt-[6%] text-2xl font-bold sm:text-4xl text-[var(--a-text)]">
+            {initials}
+          </span>
+          <img src={`/brand/frame-${m.accent}.png`} alt="" className="absolute inset-0 size-full" />
         </span>
         <div className="min-w-0">
           <h3 id={id} className="text-xl font-bold leading-tight">{m.name}</h3>

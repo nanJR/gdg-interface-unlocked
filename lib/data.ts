@@ -229,58 +229,71 @@ export const team: Member[] = [
 
 export const teamGroups: Member["team"][] = ["Leads", "Tech", "Design", "Community"];
 
-/* ---------- Development verticals (Home) ---------- */
+/* ---------- Club verticals (Home) ---------- */
+export type VerticalId = "dev" | "cp" | "ai" | "cloud" | "security" | "research" | "oss" | "ops";
 export type Vertical = {
-  id: "web" | "app" | "ai" | "cloud";
+  id: VerticalId;
   title: string;
   accent: Accent;
   tagline: string;
   learn: string[];
-  starter: { label: string; slug: string };
-  /** where the background guide shape enters from and leaves to (screen-relative, -1..1) */
+  starter?: { label: string; slug: string };
+  /** where the background guide enters from and leaves to (screen-relative, -1..1) */
   from: [number, number];
   to: [number, number];
 };
 
 export const verticals: Vertical[] = [
   {
-    id: "web",
-    title: "Web Development",
-    accent: "yellow",
-    tagline: "From your first HTML page to full-stack apps that real people use.",
-    learn: ["HTML, CSS and modern JavaScript", "React and Next.js", "Accessibility and performance basics"],
-    starter: { label: "From Campus to Open Source", slug: "campus-to-open-source" },
-    from: [1, 0.1],
-    to: [-0.85, -0.85],
-  },
-  {
-    id: "app",
-    title: "App Development",
-    accent: "green",
-    tagline: "Build Android and cross-platform apps and run them on your own phone.",
-    learn: ["Kotlin and Jetpack Compose", "Flutter and Dart", "Publishing your first app"],
+    id: "dev", title: "Development", accent: "blue",
+    tagline: "Web and app development, from your first page to apps people actually use.",
+    learn: ["HTML, CSS, JavaScript, React and Next.js", "Android with Kotlin, and Flutter", "Shipping and maintaining real projects"],
     starter: { label: "Flutter from Zero", slug: "flutter-from-zero" },
-    from: [-1, 0.2],
-    to: [0.85, -0.85],
+    from: [1, 0.2], to: [-0.85, -0.85],
   },
   {
-    id: "ai",
-    title: "AI / Machine Learning",
-    accent: "blue",
-    tagline: "Understand how models learn, then call them from your own code.",
+    id: "cp", title: "Competitive Programming", accent: "red",
+    tagline: "Sharpen problem solving with weekly contests, upsolving sessions and mock interviews.",
+    learn: ["Data structures and algorithms", "Contest strategy and time management", "Interview-style problem solving"],
+    from: [-1, 0.2], to: [0.85, -0.85],
+  },
+  {
+    id: "ai", title: "AI / ML", accent: "yellow",
+    tagline: "Understand how models learn, then build with them in your own code.",
     learn: ["Python and notebooks", "ML fundamentals and evaluation", "Building with generative AI APIs"],
     starter: { label: "Gemini API Study Jam", slug: "gemini-api-study-jam" },
-    from: [-1, 1],
-    to: [0.85, -0.85],
+    from: [-1, 1], to: [0.85, -0.85],
   },
   {
-    id: "cloud",
-    title: "Cloud",
-    accent: "red",
+    id: "cloud", title: "Cloud", accent: "green",
     tagline: "Deploy what you build so anyone with a link can use it.",
     learn: ["Linux and the command line", "Containers and serverless", "Deploying and monitoring an app"],
+    from: [1, 1], to: [-0.85, -0.85],
+  },
+  {
+    id: "security", title: "Cybersecurity", accent: "blue",
+    tagline: "Learn how systems break so you can build ones that don't. Ethical hacking only.",
+    learn: ["Web security basics and the OWASP Top 10", "Capture-the-flag practice", "Secure coding habits"],
+    from: [-1, -0.2], to: [0.85, 0.85],
+  },
+  {
+    id: "research", title: "Research", accent: "red",
+    tagline: "Read papers together, run experiments and turn good ideas into publications.",
+    learn: ["Reading and presenting papers", "Designing experiments", "Writing for conferences and journals"],
+    from: [1, -0.4], to: [-0.85, 0.85],
+  },
+  {
+    id: "oss", title: "Open Source & Development", accent: "yellow",
+    tagline: "Contribute to real projects, find your first issue and get your pull requests merged.",
+    learn: ["Git and GitHub workflows", "Finding good first issues", "Open source programs and mentorship"],
+    starter: { label: "From Campus to Open Source", slug: "campus-to-open-source" },
+    from: [-1, 0.6], to: [0.85, -0.85],
+  },
+  {
+    id: "ops", title: "Events & Operations", accent: "green",
+    tagline: "The team behind every event: planning, venues, logistics, design and outreach.",
+    learn: ["Planning and running events", "Sponsorship and partnerships", "Design, social media and outreach"],
     starter: { label: "Build-a-thon 2027", slug: "build-a-thon-2027" },
-    from: [1, 1],
-    to: [-0.85, -0.85],
+    from: [1, 0.8], to: [-0.85, -0.85],
   },
 ];

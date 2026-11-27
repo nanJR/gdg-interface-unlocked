@@ -16,6 +16,7 @@
   --ink: #1f1f1f;
   --muted: #474b51;
   --title-gray: #2d3034;
+  --g-gray: #5f6368;
   --line: #1f1f1f;
   --line-soft: #c4c7cc;
   --shadow: rgba(31, 31, 31, 0.16);
@@ -57,6 +58,7 @@
   --ink: #e8eaed;
   --muted: #bdc1c6;
   --title-gray: #dadce0;
+  --g-gray: #9aa0a6;
   --line: #8e9196;
   --line-soft: #3c3f44;
   --shadow: rgba(0, 0, 0, 0.55);
@@ -89,6 +91,7 @@
   --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-g-gray: var(--g-gray);
   --color-line: var(--line);
   --color-line-soft: var(--line-soft);
   --color-primary: var(--primary);
@@ -219,3 +222,58 @@ body {
 @keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
 .intro-playing body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .intro, .guide-layer { display: none !important; } }
+
+/* ---------- Gentle floating for vertical icons ---------- */
+.icon-float { animation: icon-float 4.8s var(--ease-standard) infinite alternate; }
+li:nth-child(2n) .icon-float { animation-delay: -1.6s; }
+li:nth-child(3n) .icon-float { animation-delay: -3.1s; }
+@keyframes icon-float {
+  from { transform: translateY(2px) rotate(-4deg); }
+  to { transform: translateY(-3px) rotate(4deg); }
+}
+.guide-float { animation: guide-float 7s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+@keyframes guide-float {
+  from { transform: translate(-8px, 6px) rotate(-3deg); }
+  to { transform: translate(8px, -10px) rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) { .icon-float, .guide-float { animation: none; } }
+summary::-webkit-details-marker { display: none; }
+
+/* ---------- Theme toggle + sun/moon sweep ---------- */
+.theme-btn { background: #2b2d31; border-color: #ffffff; color: #fde293; box-shadow: 0 0 0 2px #1f1f1f, var(--shadow-soft); }
+.dark .theme-btn { background: #fde293; border-color: #1e1f22; color: #5c4300; box-shadow: 0 0 0 2px #8e9196, var(--shadow-soft); }
+
+#celestial { display: none; }
+.theme-sweeping #celestial {
+  display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
+  width: clamp(84px, 11vw, 132px); height: clamp(84px, 11vw, 132px);
+  transform: translate(-140px, 34vh);
+  view-transition-name: celestial;
+  filter: drop-shadow(0 0 18px rgba(251, 188, 4, 0.55));
+}
+
+/* the new theme is wiped in from left to right, tracking the sun/moon */
+html.theme-sweeping::view-transition-old(root) { animation: none; }
+html.theme-sweeping::view-transition-new(root) {
+  animation: sky-wipe 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;
+}
+@keyframes sky-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+html.theme-sweeping::view-transition-group(celestial) {
+  animation:
+    sky-x 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) both,
+    sky-y 1.2s linear both;
+}
+html.theme-sweeping::view-transition-old(celestial) { display: none; }
+html.theme-sweeping::view-transition-new(celestial) { animation: none; }
+@keyframes sky-x {
+  from { translate: calc(-1 * clamp(84px, 11vw, 132px) / 2) 0; }
+  to { translate: calc(100vw - clamp(84px, 11vw, 132px) / 2) 0; }
+}
+@keyframes sky-y {
+  0% { transform: translateY(36vh); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  50% { transform: translateY(8vh); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  100% { transform: translateY(36vh); }
+}

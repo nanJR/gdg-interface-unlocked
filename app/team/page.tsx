@@ -38,12 +38,6 @@ export default function TeamPage() {
             <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
               Students who give up their Saturdays so you can learn something new. Say hi at any event.
             </p>
-            <a
-              href="#team-grid"
-              className="lift mt-6 inline-flex min-h-12 min-w-28 items-center justify-center rounded-full border-2 border-line bg-primary px-6 font-bold text-on-primary shadow-soft"
-            >
-              Ok
-            </a>
           </div>
         </div>
       </section>

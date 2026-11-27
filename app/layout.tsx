@@ -16,8 +16,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before paint so there is no light flash for dark-theme users.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}try{if(sessionStorage.getItem('introSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){document.documentElement.classList.add('no-intro')}})()`;
+// Runs before paint: always start in the visitor's system theme (no stored override), so there is no flash.
+const themeScript = `(function(){try{var d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}try{if(sessionStorage.getItem('introSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){document.documentElement.classList.add('no-intro')}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Github, Instagram, Linkedin } from "lucide-react";
+import { GdgMark } from "@/components/Logo";
+import { Faq } from "@/components/Faq";
 import { Welcome } from "@/components/Welcome";
 import { Verticals } from "@/components/Verticals";
 import { EventDeck } from "@/components/EventDeck";
@@ -8,11 +10,11 @@ import { Card, Tag, Braces, ButtonLink, SectionHeading } from "@/components/ui";
 import { FourDots, Asterisk, Hash, Arrow } from "@/components/Shapes";
 import { splitEvents, typeAccent, fmtMonthYear, eventTypes, type Accent } from "@/lib/data";
 
-const community: { label: string; note: string; accent: Accent; href: string }[] = [
-  { label: "Chapter page", note: "Official listing and RSVPs", accent: "blue", href: "https://example.com/chapter" },
-  { label: "Instagram", note: "Posters and recaps", accent: "red", href: "https://example.com/instagram" },
-  { label: "LinkedIn", note: "Announcements", accent: "yellow", href: "https://example.com/linkedin" },
-  { label: "GitHub", note: "Workshop code", accent: "green", href: "https://example.com/github" },
+const community: { label: string; note: string; accent: Accent; href: string; icon: React.ReactNode }[] = [
+  { label: "GDG chapter page", note: "RSVPs", accent: "blue", href: "https://example.com/chapter", icon: <GdgMark className="h-7" alt="" /> },
+  { label: "Instagram", note: "Posters and recaps", accent: "red", href: "https://example.com/instagram", icon: <Instagram aria-hidden className="size-8" strokeWidth={1.75} /> },
+  { label: "LinkedIn", note: "Announcements", accent: "yellow", href: "https://example.com/linkedin", icon: <Linkedin aria-hidden className="size-8" strokeWidth={1.75} /> },
+  { label: "GitHub", note: "Workshop code", accent: "green", href: "https://example.com/github", icon: <Github aria-hidden className="size-8" strokeWidth={1.75} /> },
 ];
 
 export default function Home() {
@@ -151,26 +153,27 @@ export default function Home() {
       {/* ---------- Community links ---------- */}
       <section aria-labelledby="community-title" className="mx-auto mt-20 max-w-6xl px-4">
         <SectionHeading id="community-title" eyebrow="// Say Hi" title="Find us online" accent="blue" />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-6 sm:justify-start sm:gap-x-12">
           {community.map((c) => (
             <li key={c.label}>
               <a
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`acc-${c.accent} lift flex min-h-20 items-center justify-between gap-3 rounded-[20px] border-2 border-line bg-[var(--a-fill)] px-5 py-4 text-[var(--a-on)] shadow-soft`}
+                aria-label={`${c.label}: ${c.note} (opens in a new tab)`}
+                className={`acc-${c.accent} group flex w-24 flex-col items-center gap-2 rounded-2xl text-center`}
               >
-                <span>
-                  <span className="block text-lg font-bold">{c.label}</span>
-                  <span className="block text-sm">{c.note}</span>
+                <span className="lift flex size-20 items-center justify-center rounded-full border-2 border-line bg-[var(--a-fill)] text-[var(--a-on)] shadow-soft">
+                  {c.icon}
                 </span>
-                <ArrowUpRight aria-hidden className="size-6 shrink-0" />
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="text-sm font-semibold leading-tight">{c.label}</span>
               </a>
             </li>
           ))}
         </ul>
       </section>
+
+      <Faq />
     </>
   );
 }

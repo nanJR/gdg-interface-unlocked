@@ -21,14 +21,15 @@ function useActive() {
 export function SiteHeader() {
   const isActive = useActive();
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3 md:pt-4">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border-2 border-line bg-surface/95 py-1.5 pl-3 pr-1.5 shadow-soft backdrop-blur-sm">
-        <Link href="/" className="flex min-h-12 items-center gap-3 rounded-full pr-2" aria-label="GDG RVCE, home">
+    <header className="sticky top-0 z-40 border-b-2 border-line bg-surface/95 backdrop-blur-sm">
+      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-4 md:h-[72px] md:grid-cols-[1fr_auto_1fr] md:px-6">
+        <Link href="/" className="flex min-h-12 min-w-0 items-center gap-2.5 rounded-full pr-2" aria-label="GDG on Campus RV College of Engineering, home">
           <GdgMark variant="outlined" className="h-8 md:h-9" alt="" />
-          <span className="font-bold leading-tight tracking-tight"><span className="sr-only">GDG on Campus </span>RV College of Engineering</span>
+          <span aria-hidden className="text-xl font-medium text-g-gray md:text-2xl">@</span>
+          <span className="truncate text-base font-medium leading-tight text-g-gray md:text-lg">RV College of Engineering</span>
         </Link>
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-2">
+          <ul className="flex items-center gap-1">
             {links.map(({ href, label, accent }) => {
               const active = isActive(href);
               return (
@@ -37,7 +38,7 @@ export function SiteHeader() {
                     href={href}
                     aria-current={active ? "page" : undefined}
                     className={cx(
-                      `acc-${accent} inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-5 font-semibold transition-colors duration-300`,
+                      `acc-${accent} inline-flex min-h-12 items-center rounded-full border-2 px-6 font-semibold transition-colors duration-300`,
                       active ? "border-line bg-[var(--a-fill)] text-[var(--a-on)]" : "border-transparent hover:border-line",
                     )}
                   >
@@ -48,7 +49,9 @@ export function SiteHeader() {
             })}
           </ul>
         </nav>
-        <ThemeToggle />
+        <div className="flex justify-end">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
