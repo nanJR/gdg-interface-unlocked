@@ -14,20 +14,19 @@ const words: { ch: string; c: string }[][] = [
   ],
 ];
 
-/* Measured from the files. The light and dark marks are drawn at slightly different proportions,
-   so both sit in one fixed-width frame: the outer tip of each "<"/">" lines up with the frame edge,
-   and switching theme never moves the letters. */
+/* Each half is the official mark cropped by a fixed-width frame (CSS overflow), never redrawn. */
 const W = 0.84; // visible width of each half, in em
 const MARKS = {
-  light: { src: "/brand/gdg-mark.png", h: 0.95, inset: 0, cls: "dark:hidden" },
-  dark: { src: "/brand/gdg-mark-dark.png", h: 0.947, inset: (9 / 492) * 0.947, cls: "hidden dark:block" },
+  // the full-colour mark reads well on both backgrounds, so the same file is used in both themes:
+  // no swap (and no shape change) when the theme switches
+  light: { src: "/brand/gdg-mark.png", h: 0.95, inset: 0, cls: "" },
 };
 
 function Half({ side, i }: { side: "left" | "right"; i: number }) {
   return (
     <span className="welcome-letter welcome-half" style={{ "--i": i, "--from": side === "left" ? "-24px" : "24px" } as CSSProperties}>
       <span className="relative inline-block overflow-hidden align-middle" style={{ height: "0.95em", width: `${W}em` }}>
-        {(["light", "dark"] as const).map((k) => {
+        {(["light"] as const).map((k) => {
           const m = MARKS[k];
           return (
             <img

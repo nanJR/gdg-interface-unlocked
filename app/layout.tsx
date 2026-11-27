@@ -4,6 +4,7 @@ import { SiteHeader, BottomTabs } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Intro } from "@/components/Intro";
 import { RouteTransitions } from "@/components/RouteTransitions";
+import { Backdrop } from "@/components/Backdrop";
 
 export const metadata: Metadata = {
   title: { default: "GDG on Campus RVCE", template: "%s · GDG on Campus RVCE" },
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Intro />
+        <Backdrop />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />

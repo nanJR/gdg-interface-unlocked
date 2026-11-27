@@ -17,6 +17,7 @@
   --muted: #474b51;
   --title-gray: #2d3034;
   --g-gray: #5f6368;
+  --dot: rgba(95, 99, 104, 0.22);
   --line: #1f1f1f;
   --line-soft: #c4c7cc;
   --shadow: rgba(31, 31, 31, 0.16);
@@ -59,6 +60,7 @@
   --muted: #bdc1c6;
   --title-gray: #dadce0;
   --g-gray: #9aa0a6;
+  --dot: rgba(154, 160, 166, 0.16);
   --line: #8e9196;
   --line-soft: #3c3f44;
   --shadow: rgba(0, 0, 0, 0.55);
@@ -115,12 +117,15 @@
 .acc-green { --a-solid: var(--green); --a-fill: var(--green-fill); --a-on: var(--green-on); --a-text: var(--green-text); }
 
 html {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.6px);
+  background-size: 26px 26px;
+  background-position: 13px 13px;
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
 }
 body {
-  background: var(--bg);
+  background: transparent; /* the page colour and dot grid live on <html>, so the doodle layer can sit between them and the content */
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -239,7 +244,8 @@ summary::-webkit-details-marker { display: none; }
 :root.theme-sweeping { view-transition-name: none; }
 .theme-sweeping body { view-transition-name: page; }
 .theme-sweeping #sky {
-  display: block; position: fixed; inset: 0; z-index: -2; background: var(--bg);
+  display: block; position: fixed; inset: 0; z-index: -2; background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.6px); background-size: 26px 26px; background-position: 13px 13px;
   view-transition-name: sky;
 }
 .theme-sweeping #celestial {
@@ -253,8 +259,16 @@ summary::-webkit-details-marker { display: none; }
 html.theme-sweeping::view-transition-group(sky) { z-index: 0; animation: none; }
 html.theme-sweeping::view-transition-group(celestial) { z-index: 1; }
 html.theme-sweeping::view-transition-group(page) { z-index: 2; animation: none; }
-html.theme-sweeping::view-transition-old(sky),
-html.theme-sweeping::view-transition-old(page) { animation: none; mix-blend-mode: normal; }
+html.theme-sweeping::view-transition-old(sky) { animation: none; mix-blend-mode: normal; }
+/* the old page is wiped away exactly where the new one appears, so the two never show on top of each other
+   (the page layer is transparent, so without this both themes' text and logos would overlap mid-sweep) */
+html.theme-sweeping::view-transition-old(page) {
+  animation: sky-wipe-old 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) both; mix-blend-mode: normal;
+}
+@keyframes sky-wipe-old {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
 html.theme-sweeping::view-transition-new(sky),
 html.theme-sweeping::view-transition-new(page) {
   animation: sky-wipe 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) both; mix-blend-mode: normal;
@@ -405,3 +419,32 @@ html.nav-transition.pill-still::view-transition-old(tab-pill) { opacity: 0; }
 html.nav-transition::view-transition-group(*) { animation-duration: var(--nav-t); }
 /* the live "after" snapshot would otherwise show the old pill fading out via its colour transition */
 html.nav-transition [data-pill-slot] { transition: none; }
+
+/* nav labels and tab icons always sit above the travelling pill */
+html.nav-transition::view-transition-group(nav-pill), html.nav-transition::view-transition-group(tab-pill) { z-index: 1; }
+html.nav-transition::view-transition-group(nav-label-0), html.nav-transition::view-transition-group(nav-label-1), html.nav-transition::view-transition-group(nav-label-2),
+html.nav-transition::view-transition-group(tab-icon-0), html.nav-transition::view-transition-group(tab-icon-1), html.nav-transition::view-transition-group(tab-icon-2) { z-index: 2; }
+
+/* the welcome heading is a title, not text to select: plain arrow cursor, no selection */
+#welcome-title, #welcome-title * { cursor: default; -webkit-user-select: none; user-select: none; }
+
+/* ---------- Brand-guide doodles in the side margins (Backdrop.tsx) ---------- */
+.doodles { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; overflow: hidden; pointer-events: none; }
+.doodles svg { position: absolute; overflow: visible; }
+.doodle-ink { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.26; }
+.doodle-tint { fill: none; stroke: var(--a-solid); stroke-linecap: round; opacity: 0.5; }
+.doodle-fill { fill: var(--a-solid); opacity: 0.2; transform-box: fill-box; transform-origin: center; transform: scale(0);
+  transition: transform 0.9s var(--ease-enter) 0.5s; }
+.dark .doodle-ink { opacity: 0.3; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-standard); }
+.doodles .on .draw { stroke-dashoffset: 0; }
+.doodles .on .doodle-fill { transform: scale(1); }
+.doodle-float { animation: doodle-float 9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.doodles svg:nth-child(2n) .doodle-float { animation-duration: 11s; animation-delay: -3s; }
+.doodles svg:nth-child(3n) .doodle-float { animation-duration: 13s; animation-delay: -6s; }
+@keyframes doodle-float { from { transform: translate(-6px, 6px) rotate(-2deg); } to { transform: translate(6px, -8px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .doodle-float { animation: none; }
+  .draw { stroke-dashoffset: 0; transition: none; }
+  .doodle-fill { transform: none; transition: none; }
+}

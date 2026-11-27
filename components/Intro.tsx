@@ -137,7 +137,6 @@ export function Intro() {
           <img src="/brand/gdg-mark-dark.png" alt="" className="hidden size-full object-contain dark:block" />
         </div>
       </div>
-      <p className="intro-hint">Tap or press any key to skip</p>
     </div>
   );
 }

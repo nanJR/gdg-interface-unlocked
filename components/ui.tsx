@@ -38,7 +38,11 @@ export function Card({
       )}
     >
       {variant === "outlined" && (
-        <span aria-hidden className="absolute inset-x-0 top-0 h-2.5 rounded-t-[18px] bg-[var(--a-solid)]" />
+        <>
+          <span aria-hidden className="absolute inset-x-0 top-0 h-2.5 rounded-t-[18px] bg-[var(--a-solid)]" />
+          {/* redraw the outline on top so the colour strip never shows past the rounded corners */}
+          <span aria-hidden className="pointer-events-none absolute -inset-[2px] z-[1] rounded-[20px] border-2 border-line" />
+        </>
       )}
       {children}
     </Tag>

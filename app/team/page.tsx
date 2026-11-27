@@ -25,19 +25,19 @@ export default function TeamPage() {
         <FourDots className="absolute -left-10 -bottom-8 hidden size-12 xl:block" />
         <div className="overflow-hidden rounded-[20px] border-2 border-line bg-surface shadow-lift">
           <div className="flex items-center justify-between border-b-2 border-line bg-[var(--a-fill)] px-4 py-2 text-[var(--a-on)]">
-            <span className="font-mono text-sm font-semibold">core_team.exe</span>
+            <span className="font-mono text-sm font-semibold">core_team.md</span>
             <span aria-hidden className="flex gap-1.5">
               <span className="size-3 rounded-full border-2 border-line bg-g-yellow" />
               <span className="size-3 rounded-full border-2 border-line bg-g-green" />
               <span className="size-3 rounded-full border-2 border-line bg-g-red" />
             </span>
           </div>
-          <div className="px-6 py-8 text-center md:px-10 md:py-12">
-            <h1 id="team-title" className="text-4xl font-extrabold uppercase tracking-tight md:text-[min(5.4vw,3.75rem)] md:whitespace-nowrap">
+          <div className="px-3 py-8 text-center sm:px-6 md:px-10 md:py-12">
+            <h1 id="team-title" className="text-[min(5.4vw,3.75rem)] font-extrabold whitespace-nowrap uppercase tracking-tight">
               <Braces left="blue" right="red"><TypeTitle text="Meet the core team" /></Braces>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
-              Students who give up their Saturdays so you can learn something new. Say hi at any event.
+              Students who give up their Saturdays so you can learn something new. Say Hi at any event.
             </p>
           </div>
         </div>

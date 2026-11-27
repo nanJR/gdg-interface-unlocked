@@ -121,7 +121,9 @@ function useGuides(items: React.RefObject<(HTMLElement | null)[]>, guides: React
       const vh = window.innerHeight;
       const phone = vw < 768;
       const dark = document.documentElement.classList.contains("dark");
-      const peak = (phone ? 0.1 : 0.16) * (dark ? 1.4 : 1);
+      // fully opaque while its vertical sits in the middle of the screen, fading as it moves away
+      // (only where there is room beside the text; on narrower tablets it stays a faint watermark)
+      const peak = vw >= 1100 ? (dark ? 0.95 : 1) : dark ? 0.22 : 0.16;
       items.current!.forEach((sec, i) => {
         const g = guides.current![i];
         if (!sec || !g) return;
@@ -130,14 +132,14 @@ function useGuides(items: React.RefObject<(HTMLElement | null)[]>, guides: React
         // d: how far the block's centre is from the screen's centre, in screen heights (+ below, - above)
         const d = (r.top + r.height / 2 - vh / 2) / vh;
         // resting spot: centre on phones, the empty half beside the text on wider screens
-        const home = phone ? 0 : i % 2 ? -0.45 : 0.45;
+        const home = phone ? 0 : i % 2 ? -0.5 : 0.5;
         const t = clamp((Math.abs(d) - 0.08) / 0.7);
         const k = d > 0 ? easeIn(t) : t * t; // glide in decelerates, exit accelerates
         const [ex, ey] = d > 0 ? v.from : v.to;
         const x = home * (1 - k) + ex * k;
         const y = ey * k;
         const s = d > 0 ? 1 - 0.45 * k : 1 - 0.75 * k;
-        const o = 1 - smooth(0.1, d > 0 ? 0.5 : 0.6, Math.abs(d));
+        const o = 1 - smooth(0.12, d > 0 ? 0.45 : 0.55, Math.abs(d));
         const tx = x * vw * 0.5 * (phone ? 0.75 : 1);
         const ty = y * vh * 0.5 * (phone ? 0.75 : 1);
         g.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
@@ -183,14 +185,14 @@ export function Verticals() {
   useGuides(items, guides, layer);
 
   return (
-    <section aria-labelledby="verticals-title" className="relative isolate mx-auto mt-20 max-w-6xl px-4">
+    <section data-no-doodles aria-labelledby="verticals-title" className="relative isolate mx-auto mt-20 max-w-6xl px-4">
       {/* fixed guide layer, behind the text */}
-      <div ref={layer} aria-hidden className="guide-layer pointer-events-none fixed inset-0 -z-10 overflow-hidden" style={{ visibility: "hidden" }}>
+      <div ref={layer} aria-hidden className="guide-layer pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden md:block" style={{ visibility: "hidden" }}>
         {verticals.map((v, i) => (
           <div
             key={v.id}
             ref={(el) => { guides.current[i] = el; }}
-            className="absolute left-1/2 top-1/2 -ml-[min(36vw,260px)] -mt-[min(36vw,260px)] size-[min(72vw,520px)] opacity-0 will-change-transform"
+            className="absolute left-1/2 top-1/2 -ml-[min(18vw,220px)] -mt-[min(18vw,220px)] size-[min(36vw,440px)] opacity-0 will-change-transform"
           >
             <GuideShape id={v.id} className="size-full" />
           </div>
@@ -209,7 +211,9 @@ export function Verticals() {
             ref={(el) => { items.current[i] = el; }}
             className={`acc-${v.accent} flex md:min-h-[62vh] md:items-center ${i % 2 ? "md:justify-end" : ""}`}
           >
-            <article className="w-full max-w-xl border-l-4 border-[var(--a-solid)] py-6 pl-5 md:py-10 md:pl-8">
+            <article className="relative isolate w-full max-w-xl border-l-4 border-[var(--a-solid)] py-6 pl-5 md:py-10 md:pl-8">
+              {/* phones: no scroll animation, just this vertical's shape resting faintly behind its own text */}
+              <GuideShape id={v.id} className="pointer-events-none absolute top-1/2 right-0 -z-10 size-[min(58vw,240px)] -translate-y-1/2 opacity-[0.13] md:hidden dark:opacity-[0.18]" />
               <h3 className="text-3xl font-bold tracking-tight md:text-5xl">
                 {v.title}
               </h3>

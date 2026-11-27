@@ -4,6 +4,7 @@ import { GdgMark } from "@/components/Logo";
 import { Faq } from "@/components/Faq";
 import { Welcome } from "@/components/Welcome";
 import { Verticals } from "@/components/Verticals";
+import { Stats } from "@/components/Stats";
 import { EventDeck } from "@/components/EventDeck";
 import { EventCard } from "@/components/EventCard";
 import { Card, Tag, Braces, ButtonLink, SectionHeading } from "@/components/ui";
@@ -97,6 +98,8 @@ export default function Home() {
         </ul>
       </section>
 
+      <Stats />
+
       <Verticals />
 
       {/* ---------- Latest recap ---------- */}
@@ -150,10 +153,15 @@ export default function Home() {
         </ol>
       </section>
 
+      <Faq />
+
       {/* ---------- Community links ---------- */}
-      <section aria-labelledby="community-title" className="mx-auto mt-20 max-w-6xl px-4">
-        <SectionHeading id="community-title" eyebrow="// Say Hi" title="Find us online" accent="blue" />
-        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-6 sm:justify-start sm:gap-x-12">
+      <section aria-labelledby="community-title" className="mx-auto mt-24 max-w-6xl px-4">
+        <div className="mb-8 text-center">
+          <p className="mb-1 font-mono text-sm font-medium text-muted">// Say Hi</p>
+          <h2 id="community-title" className="text-3xl font-bold tracking-tight md:text-4xl">Find us online</h2>
+        </div>
+        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-6 sm:gap-x-12">
           {community.map((c) => (
             <li key={c.label}>
               <a
@@ -172,8 +180,6 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
-      <Faq />
     </>
   );
 }

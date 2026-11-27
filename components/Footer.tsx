@@ -16,7 +16,7 @@ export function Footer() {
             </p>
           </div>
           <p className="mt-4 max-w-md text-sm text-muted">
-            A student-run developer community in Bengaluru, open to every branch and every year.
+            A student-run developer community in Bengaluru, open to anyone and everyone at RVCE.
           </p>
           <p className="mt-3 font-mono text-sm text-muted">GDG on Campus RVCE © 2026</p>
         </div>
@@ -26,7 +26,7 @@ export function Footer() {
         </div>
       </div>
       <p className="border-t-2 border-line-soft px-4 py-4 text-center text-xs text-muted">
-        An independent student community. Not an official Google product. All names, events and links on this site are sample content.
+        GDG RVCE is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation.
       </p>
     </footer>
   );

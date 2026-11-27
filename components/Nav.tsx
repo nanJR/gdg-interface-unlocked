@@ -26,7 +26,7 @@ export function SiteHeader() {
         <Link href="/" className="flex min-h-12 min-w-0 items-center gap-2.5 rounded-full pr-2" aria-label="GDG on Campus RV College of Engineering, home">
           <GdgMark variant="outlined" className="h-8 md:h-9" alt="" />
           <span aria-hidden className="text-xl font-medium text-g-gray md:text-2xl">@</span>
-          <span className="truncate text-base font-medium leading-tight text-g-gray md:text-lg">RV College of Engineering</span>
+          <span className="truncate text-base font-medium leading-tight text-g-gray md:text-lg">GDG on Campus @ RV College of Engineering</span>
         </Link>
         <nav aria-label="Main" className="hidden md:block" data-nav>
           <ul className="flex items-center gap-1">
