@@ -76,10 +76,9 @@ export function EventsBrowser({ upcoming, past }: { upcoming: GdgEvent[]; past: 
                 onClick={() => setType(t)}
                 className={cx(
                   `acc-${accent} inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-4 font-semibold transition-colors duration-300`,
-                  active ? "border-line bg-[var(--a-fill)] text-[var(--a-on)] shadow-soft" : "border-line-soft hover:border-line",
+                  active ? "border-line bg-[var(--a-fill)] text-[var(--a-on)] shadow-soft" : t === "All" ? "border-line-soft hover:border-line" : "border-[var(--a-solid)] hover:border-line",
                 )}
               >
-                {t !== "All" && <span aria-hidden className="size-2.5 rounded-full bg-[var(--a-solid)]" />}
                 {t}
               </button>
             );

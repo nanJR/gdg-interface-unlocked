@@ -136,7 +136,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
       {more.length > 0 && (
         <section aria-labelledby="more-h" className="mt-16">
           <h2 id="more-h" className="mb-5 text-3xl font-bold tracking-tight">
-            <Braces left="green">More coming up</Braces>
+            More coming up
           </h2>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((m) => <li key={m.slug}><EventCard event={m} /></li>)}

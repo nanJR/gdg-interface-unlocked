@@ -118,7 +118,7 @@ export default function Home() {
                 <span className="font-mono text-sm text-muted">{fmtMonthYear(recap.start)}</span>
               </div>
               <h3 className="mb-3 text-3xl font-bold tracking-tight">
-                <Braces left={typeAccent[recap.type]}>{recap.title}</Braces>
+                {recap.title}
               </h3>
               <p className="mb-6 text-lg text-muted">{recap.recap}</p>
               <ButtonLink href={`/events/${recap.slug}`} variant="secondary">

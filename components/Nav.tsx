@@ -41,7 +41,6 @@ export function SiteHeader() {
                       active ? "border-line bg-[var(--a-fill)] text-[var(--a-on)]" : "border-transparent hover:border-line",
                     )}
                   >
-                    <span aria-hidden className="size-2.5 rounded-full bg-[var(--a-solid)]" />
                     {label}
                   </Link>
                 </li>

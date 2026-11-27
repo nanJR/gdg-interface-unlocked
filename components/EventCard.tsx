@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarDays, Clock, MapPin, Globe, ArrowRight } from "lucide-react";
-import { Card, Tag, Braces, ButtonLink, cx } from "./ui";
+import { Card, Tag, ButtonLink, cx } from "./ui";
 import { fmtDay, fmtTime, fmtMonthYear, typeAccent, type GdgEvent } from "@/lib/data";
 
 export function EventCard({
@@ -39,7 +39,7 @@ export function EventCard({
 
       <H id={titleId} className="mb-2 text-2xl font-bold leading-tight tracking-tight">
         <Link href={`/events/${event.slug}`} className="rounded-md hover:underline decoration-2 underline-offset-4">
-          <Braces left={accent}>{event.title}</Braces>
+          {event.title}
         </Link>
       </H>
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { verticals, type Vertical } from "@/lib/data";
-import { Braces, SectionHeading, Tag } from "./ui";
+import { SectionHeading, Tag } from "./ui";
 
 /* ---------- Guide shapes: original flat drawings, one per vertical (no product logos) ---------- */
 export function GuideShape({ id, className = "" }: { id: Vertical["id"]; className?: string }) {
@@ -173,7 +173,7 @@ export function Verticals() {
                 <Tag accent={v.accent}>Vertical 0{i + 1}</Tag>
               </div>
               <h3 className="text-3xl font-bold tracking-tight md:text-5xl">
-                <Braces left={v.accent}>{v.title}</Braces>
+                {v.title}
               </h3>
               <p className="mt-3 text-lg text-muted md:text-xl">{v.tagline}</p>
               <ul className="mt-5 space-y-2" aria-label={`What you will learn in ${v.title}`}>

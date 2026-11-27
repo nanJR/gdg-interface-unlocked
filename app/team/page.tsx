@@ -53,7 +53,7 @@ export default function TeamPage() {
           <section key={g} aria-labelledby={`g-${g}`} className="mt-16">
             <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <h2 id={`g-${g}`} className="text-3xl font-bold tracking-tight">
-                <Braces left={groupAccent[g]}>{g}</Braces>
+                {g}
               </h2>
               <p className="text-muted">{groupBlurb[g]}</p>
             </div>

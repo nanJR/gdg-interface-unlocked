@@ -57,7 +57,6 @@ export function Tag({ accent, children, onFilled = false, className }: { accent:
         className,
       )}
     >
-      <span aria-hidden className="size-2 rounded-full bg-[var(--a-solid)] ring-1 ring-black/20" />
       {children}
     </span>
   );
@@ -113,7 +112,7 @@ export function SectionHeading({ id, eyebrow, title, accent = "blue", action }: 
       <div>
         {eyebrow && <p className="mb-1 font-mono text-sm font-medium text-muted">{eyebrow}</p>}
         <h2 id={id} className="text-3xl font-bold tracking-tight md:text-4xl">
-          <Braces left={accent}>{title}</Braces>
+          {title}
         </h2>
       </div>
       {action}

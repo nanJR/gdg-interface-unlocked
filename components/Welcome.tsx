@@ -3,8 +3,17 @@ import { GdgMark } from "./Logo";
 
 /* Letters coloured in the Google sequence (blue, red, yellow, green, repeating).
    They drop in once on page load (no loop). Reduced-motion users see them already in place. */
-const cycle = ["var(--blue)", "var(--red)", "var(--yellow)", "var(--green)"];
-const words = ["GDG", "RVCE!"];
+/* "GDG" in a gray a step darker than "Welcome to"; "RVCE" in Google colours (R blue, V red, C yellow, E green). */
+const words: { ch: string; c: string }[][] = [
+  [..."GDG"].map((ch) => ({ ch, c: "var(--title-gray)" })),
+  [
+    { ch: "R", c: "var(--blue)" },
+    { ch: "V", c: "var(--red)" },
+    { ch: "C", c: "var(--yellow)" },
+    { ch: "E", c: "var(--green)" },
+    { ch: "!", c: "var(--title-gray)" },
+  ],
+];
 
 export function Welcome() {
   let i = 0;
@@ -16,12 +25,12 @@ export function Welcome() {
           Welcome to
         </span>
         <span aria-hidden className="mt-4 flex flex-wrap justify-center md:mt-5">
-          {words.map((w) => (
-            <span key={w} className="welcome-word">
-              {[...w].map((ch) => {
+          {words.map((w, wi) => (
+            <span key={wi} className="welcome-word">
+              {w.map(({ ch, c }) => {
                 const n = i++;
                 return (
-                  <span key={n} className="welcome-letter" style={{ "--i": n, "--c": cycle[n % 4] } as CSSProperties}>
+                  <span key={n} className="welcome-letter" style={{ "--i": n, "--c": c } as CSSProperties}>
                     {ch}
                   </span>
                 );
