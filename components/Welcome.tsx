@@ -19,7 +19,7 @@ const MARKS = {
   light: { src: "/brand/gdg-mark.png", ratio: 800 / 404, left: 0.445, right: 0.445, cls: "dark:hidden" },
   dark: { src: "/brand/gdg-mark-dark.png", ratio: 900 / 492, left: 0.44, right: 0.44, cls: "hidden dark:inline-block" },
 };
-const H = 0.74; // mark height relative to the heading's font size (about cap height)
+const H = 1.35; // mark height relative to the heading font size: taller than the letters, so it encloses the name
 
 function Half({ side, i }: { side: "left" | "right"; i: number }) {
   return (
