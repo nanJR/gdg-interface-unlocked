@@ -181,7 +181,11 @@ export function Backdrop() {
         out.push({ kind, scale, depth: 0.04 + ((i * 7) % 5) * 0.02, key: `${pathname}-${i}`, top, left });
         if (home && kind === "term" && !starred) {
           starred = true;
-          out.push({ kind: "star", scale: scale * 0.9, depth: 0.04, key: `${pathname}-star`, top: top + (SIZE.term[1] + 8) * scale + 18, left: left + width * 0.12 });
+          // beside the first Upcoming card (Flutter from Zero), a little above its middle so it clears the next doodle
+          const card = document.querySelector("[aria-labelledby='upcoming-title'] li")?.getBoundingClientRect();
+          const starH = SIZE.star[1] * scale * 0.9;
+          const starTop = card ? card.top - top0 + card.height * 0.42 - starH / 2 : top + (SIZE.term[1] + 8) * scale + 18;
+          out.push({ kind: "star", scale: scale * 0.9, depth: 0.04, key: `${pathname}-star`, top: starTop, left: left + width * 0.12 });
         }
       }
       setItems(out);
