@@ -83,6 +83,8 @@ export function Intro() {
     });
     // swap the drawn shapes for the real logo, then lift the overlay
     anims.push(logo.current!.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 1040, fill: "both" }));
+    // the drawn pills hand over to the real logo instead of staying underneath it
+    anims.push(svg.current!.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, delay: 1040, fill: "both" }));
     const lift = el.animate(
       [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.04)" }],
       { duration: 260, delay: 1240, easing: ACCEL, fill: "both" },
@@ -133,8 +135,8 @@ export function Intro() {
           })}
         </svg>
         <div ref={logo} className="absolute inset-0 opacity-0">
-          <img src="/brand/gdg-mark.png" alt="" className="size-full object-contain dark:hidden" />
-          <img src="/brand/gdg-mark-dark.png" alt="" className="hidden size-full object-contain dark:block" />
+          {/* the same full-colour file the pills were measured from, in both themes, so the two line up exactly */}
+          <img src="/brand/gdg-mark.png" alt="" className="size-full object-contain" />
         </div>
       </div>
     </div>

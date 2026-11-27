@@ -118,14 +118,12 @@
 
 html {
   background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.6px);
-  background-size: 26px 26px;
-  background-position: 13px 13px;
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
 }
 body {
-  background: transparent; /* the page colour and dot grid live on <html>, so the doodle layer can sit between them and the content */
+  background: transparent; /* the page colour lives on <html>, so the doodle layer can sit between it and the content */
+  position: relative; /* the doodle layer is sized and clipped by the body, never stretching the page */
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -173,7 +171,7 @@ body {
 /* ---------- Welcome headline ---------- */
 .welcome-row {
   display: flex; flex-wrap: nowrap; align-items: center; justify-content: center;
-  font-size: clamp(1.9rem, 9.6vw, 7rem); line-height: 1.05;
+  font-size: clamp(2.1rem, 10.6vw, 8.75rem); line-height: 1.05;
 }
 .welcome-word { display: inline-flex; white-space: nowrap; }
 .welcome-word + .welcome-word { margin-left: 0.28em; }
@@ -240,12 +238,16 @@ summary::-webkit-details-marker { display: none; }
 :root { --cel: clamp(260px, 48vmin, 560px); }
 #celestial, #sky { display: none; }
 .theme-sweeping, .theme-sweeping body { background: transparent !important; }
-/* capture the content (body) on a transparent layer instead of the opaque root snapshot */
+/* capture the content (body) on a transparent layer instead of the opaque root snapshot.
+   A very tall <body> snapshot gets clipped by the browser once you scroll far down, so for the length of
+   the sweep the body becomes a viewport-sized scroll box holding the same scroll position (ThemeToggle). */
 :root.theme-sweeping { view-transition-name: none; }
 .theme-sweeping body { view-transition-name: page; }
+html.sweep-frame { overflow: hidden; height: 100%; }
+html.sweep-frame body { height: 100%; overflow-y: scroll; scrollbar-width: none; }
+html.sweep-frame body::-webkit-scrollbar { display: none; }
 .theme-sweeping #sky {
   display: block; position: fixed; inset: 0; z-index: -2; background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.6px); background-size: 26px 26px; background-position: 13px 13px;
   view-transition-name: sky;
 }
 .theme-sweeping #celestial {
@@ -428,23 +430,35 @@ html.nav-transition::view-transition-group(tab-icon-0), html.nav-transition::vie
 /* the welcome heading is a title, not text to select: plain arrow cursor, no selection */
 #welcome-title, #welcome-title * { cursor: default; -webkit-user-select: none; user-select: none; }
 
-/* ---------- Brand-guide doodles in the side margins (Backdrop.tsx) ---------- */
-.doodles { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; overflow: hidden; pointer-events: none; }
-.doodles svg { position: absolute; overflow: visible; }
-.doodle-ink { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.26; }
-.doodle-tint { fill: none; stroke: var(--a-solid); stroke-linecap: round; opacity: 0.5; }
-.doodle-fill { fill: var(--a-solid); opacity: 0.2; transform-box: fill-box; transform-origin: center; transform: scale(0);
+/* ---------- Side-margin background (Backdrop.tsx) ---------- */
+.doodles { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.doodles svg { position: absolute; overflow: visible; will-change: transform; }
+.doodle-ink { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.28; }
+.doodle-tint { fill: none; stroke: var(--a-solid); stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+.doodle-fill { fill: var(--a-solid); opacity: 0.22; transform-box: fill-box; transform-origin: center; transform: scale(0);
   transition: transform 0.9s var(--ease-enter) 0.5s; }
-.dark .doodle-ink { opacity: 0.3; }
+.dark .doodle-ink { opacity: 0.32; }
+.term-body { fill: var(--surface); fill-opacity: 0.55; }
+.dark .term-body { fill: #1b1c26; fill-opacity: 0.6; }
+.doodles svg[data-kind="term"], .doodles svg[data-kind="prompt"] { opacity: 0.62; }
+.dark .doodles svg[data-kind="term"], .dark .doodles svg[data-kind="prompt"] { opacity: 0.72; }
+.term-text { font-family: var(--font-mono); font-size: 13px; fill: var(--ink); opacity: 0; }
+.doodles .on .term-text { animation: term-line 0.4s steps(4, end) both; }
+@keyframes term-line { from { opacity: 0; } to { opacity: 0.85; } }
+.term-cursor { animation: caret-blink 1.06s steps(1, end) infinite; }
 .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-standard); }
 .doodles .on .draw { stroke-dashoffset: 0; }
 .doodles .on .doodle-fill { transform: scale(1); }
-.doodle-float { animation: doodle-float 9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
-.doodles svg:nth-child(2n) .doodle-float { animation-duration: 11s; animation-delay: -3s; }
-.doodles svg:nth-child(3n) .doodle-float { animation-duration: 13s; animation-delay: -6s; }
-@keyframes doodle-float { from { transform: translate(-6px, 6px) rotate(-2deg); } to { transform: translate(6px, -8px) rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .doodle-float { animation: none; }
   .draw { stroke-dashoffset: 0; transition: none; }
   .doodle-fill { transform: none; transition: none; }
+  .term-text { opacity: 0.85; animation: none !important; }
+  .term-cursor { animation: none; }
 }
+
+/* swipeable chapter name in the header on phones */
+.name-strip { touch-action: pan-y; }
+.name-strip::-webkit-scrollbar { display: none; }
+.name-strip.has-more { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+/* snapshots drop backdrop blur, so the header goes solid while the theme sweeps */
+.theme-sweeping .vt-header { background: var(--surface); }

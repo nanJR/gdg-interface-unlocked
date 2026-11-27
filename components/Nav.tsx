@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { House, CalendarDays, Users } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { GdgMark } from "./Logo";
@@ -18,6 +19,51 @@ function useActive() {
 }
 
 
+/* On narrow screens the full chapter name doesn't fit: it becomes a little strip you can swipe sideways,
+   and it shows itself off once (slides to the end and back) so people know there's more. */
+function ChapterName() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2);
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    let t1 = 0, t2 = 0;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let shown = false;
+    try { shown = !!sessionStorage.getItem("namePeek"); } catch {}
+    if (!reduce && !shown && el.scrollWidth > el.clientWidth + 2) {
+      t1 = window.setTimeout(() => { el.scrollTo({ left: el.scrollWidth, behavior: "smooth" }); }, 2200);
+      t2 = window.setTimeout(() => { el.scrollTo({ left: 0, behavior: "smooth" }); try { sessionStorage.setItem("namePeek", "1"); } catch {} }, 4200);
+    }
+    // swipe sideways to read the rest (overflow is hidden, so we move it ourselves)
+    let sx = 0, sl = 0, dragging = false;
+    const down = (e: PointerEvent) => { if (e.pointerType === "mouse") return; dragging = true; sx = e.clientX; sl = el.scrollLeft; };
+    const move = (e: PointerEvent) => { if (dragging) el.scrollLeft = sl - (e.clientX - sx); };
+    const up = () => { dragging = false; };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      el.removeEventListener("scroll", check); window.removeEventListener("resize", check); clearTimeout(t1); clearTimeout(t2);
+      el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+    };
+  }, []);
+  return (
+    <span
+      ref={ref}
+      className={cx("name-strip min-w-0 overflow-hidden text-base font-medium leading-tight whitespace-nowrap text-g-gray md:text-lg", more && "has-more")}
+    >
+      GDG on Campus @ RV College of Engineering
+    </span>
+  );
+}
+
 export function SiteHeader() {
   const isActive = useActive();
   return (
@@ -25,8 +71,7 @@ export function SiteHeader() {
       <div className="grid h-16 grid-cols-[1fr_auto] items-center gap-3 px-4 md:h-[72px] md:grid-cols-[1fr_auto_1fr] md:px-8">
         <Link href="/" className="flex min-h-12 min-w-0 items-center gap-2.5 rounded-full pr-2" aria-label="GDG on Campus RV College of Engineering, home">
           <GdgMark variant="outlined" className="h-8 md:h-9" alt="" />
-          <span aria-hidden className="text-xl font-medium text-g-gray md:text-2xl">@</span>
-          <span className="truncate text-base font-medium leading-tight text-g-gray md:text-lg">GDG on Campus @ RV College of Engineering</span>
+          <ChapterName />
         </Link>
         <nav aria-label="Main" className="hidden md:block" data-nav>
           <ul className="flex items-center gap-1">

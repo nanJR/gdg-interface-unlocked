@@ -14,7 +14,7 @@ The four Google colours are used consistently, and each one means something:
 - **Events:** search, type chips (which can be deep-linked with `?type=`), and an Upcoming/Past toggle. All results use the same card.
 - **Team:** a playful "core_team.exe" dialog, then members grouped by team. Avatars use the official GDG on Campus photo-frame template, with initials in place of photos.
 - **One card component** is reused across all three pages, so the site feels like one system.
-- **Background:** the GDG brand guide's own line doodles (wireframe globe, row of circles, arches, arrow, `//`, pill, braces) rest in the empty side margins over a faint dot grid. They draw themselves in as they scroll into view, float gently, take the page's colour (blue Home, red Events, green Team), and are hidden on phones and still under reduced motion.
+- **Background:** the empty side margins hold see-through objects: little terminal windows and prompt tiles with a blue-violet-red frame (a nod to command-line tools like the Gemini CLI) typing short club commands, and line doodles from the GDG brand guide (globe, circles, arches, arrow, `//`, braces, puzzle piece, quotes). They draw in on scroll, float, and get nudged away by your cursor, springing back. Hidden on phones, still under reduced motion.
 - **Edges:** the header and footer run the full width. The chapter lockup sits at the far left and "Hosted at" + the RVCE logo at the far right.
 - **Phones** get a bottom tab bar instead of a hamburger menu, because there are only three pages and thumbs reach the bottom of the screen.
 

@@ -50,7 +50,7 @@ export function Welcome() {
     <section aria-labelledby="welcome-title" className="px-4 pt-12 pb-4 text-center md:pt-20">
       <h1 id="welcome-title">
         <span className="sr-only">Welcome to GDG RVCE</span>
-        <span aria-hidden className="welcome-lead block text-xl font-medium tracking-[0.18em] text-muted uppercase md:text-2xl">
+        <span aria-hidden className="welcome-lead block text-2xl font-medium tracking-[0.18em] text-muted uppercase md:text-4xl">
           Welcome to
         </span>
         <span aria-hidden className="welcome-row mt-4 md:mt-6">

@@ -85,6 +85,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
     setBusy(true);
     flushSync(() => setKind(next ? "moon" : "sun"));
+    // freeze the page into a viewport-sized frame at the same scroll position (see globals.css)
+    const y = window.scrollY;
+    const scrollbar = window.innerWidth - html.clientWidth;
+    html.classList.add("sweep-frame");
+    document.body.style.paddingRight = scrollbar ? `${scrollbar}px` : "";
+    document.body.scrollTop = y;
     html.classList.add("theme-sweeping");
     const doc = document as DocWithVT;
     try {
@@ -109,6 +115,10 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       apply();
     } finally {
       html.classList.remove("theme-sweeping");
+      const back = document.body.scrollTop;
+      html.classList.remove("sweep-frame");
+      document.body.style.paddingRight = "";
+      window.scrollTo(0, back);
       setKind(null);
       setBusy(false);
     }
