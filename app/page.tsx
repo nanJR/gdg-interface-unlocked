@@ -77,7 +77,7 @@ export default function Home() {
       <section aria-labelledby="upcoming-title" className="mx-auto mt-20 max-w-6xl px-4">
         <SectionHeading
           id="upcoming-title"
-          eyebrow="// what's on"
+          eyebrow="// What's On"
           title="Upcoming events"
           accent="red"
           action={
@@ -100,7 +100,7 @@ export default function Home() {
       {/* ---------- Latest recap ---------- */}
       {recap && (
         <section aria-labelledby="recap-title" className="mx-auto mt-20 max-w-6xl px-4">
-          <SectionHeading id="recap-title" eyebrow="// last time" title="Latest recap" accent="green" />
+          <SectionHeading id="recap-title" eyebrow="// Last Time" title="Latest recap" accent="green" />
           <Card as="article" accent={typeAccent[recap.type]} className="grid overflow-hidden md:grid-cols-[1fr_1.2fr]">
             <div
               role="img"
@@ -131,7 +131,7 @@ export default function Home() {
 
       {/* ---------- Journey timeline ---------- */}
       <section aria-labelledby="journey-title" className="mx-auto mt-20 max-w-6xl px-4">
-        <SectionHeading id="journey-title" eyebrow="// so far" title="Our journey" accent="yellow" />
+        <SectionHeading id="journey-title" eyebrow="// So Far" title="Our journey" accent="yellow" />
         <ol className="relative ml-3 border-l-2 border-dashed border-line-soft">
           {past.map((e) => (
             <li key={e.slug} className={`acc-${typeAccent[e.type]} relative pb-8 pl-8 last:pb-0`}>
@@ -150,7 +150,7 @@ export default function Home() {
 
       {/* ---------- Community links ---------- */}
       <section aria-labelledby="community-title" className="mx-auto mt-20 max-w-6xl px-4">
-        <SectionHeading id="community-title" eyebrow="// say hi" title="Find us online" accent="blue" />
+        <SectionHeading id="community-title" eyebrow="// Say Hi" title="Find us online" accent="blue" />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {community.map((c) => (
             <li key={c.label}>

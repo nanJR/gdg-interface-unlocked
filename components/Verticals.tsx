@@ -153,7 +153,7 @@ export function Verticals() {
         ))}
       </div>
 
-      <SectionHeading id="verticals-title" eyebrow="// pick a track" title="Our verticals" accent="green" />
+      <SectionHeading id="verticals-title" eyebrow="// Pick a Track" title="Our verticals" accent="green" />
       <p className="-mt-2 mb-4 max-w-2xl text-muted sm:text-lg">
         Four tracks, each with its own mentors, starter projects and events. Start anywhere. Switching is encouraged.
       </p>

@@ -10,7 +10,7 @@ The four Google colours are used consistently, and each one means something:
 **blue = Workshop, red = Hackathon, yellow = Talk, green = Study Jam.** The same colour follows an event everywhere: the hero deck, filter chips, tags, cards, the timeline and the detail page. Bright colours are only used for shapes and borders. Text always sits on a pastel fill or the page surface, and every pair passes WCAG AA contrast. Dark mode is a real charcoal theme with pastel accents, not an inverted copy.
 
 ## Structure
-- **Home:** official logo and welcome, a hero with a shuffling four-card event deck ("Next up" + Register), upcoming events, **four development verticals**, the latest recap, a journey timeline, and community links.
+- **Home:** a `<GDG RVCE>` welcome heading framed by the two halves of the official mark, a hero with a shuffling four-card event deck ("Next up" + Register), upcoming events, **four development verticals**, the latest recap, a journey timeline, and community links.
 - **Events:** search, type chips (which can be deep-linked with `?type=`), and an Upcoming/Past toggle. All results use the same card.
 - **Team:** a playful "core_team.exe" dialog, then members grouped by team.
 - **One card component** is reused across all three pages, so the site feels like one system.
@@ -25,7 +25,7 @@ The four Google colours are used consistently, and each one means something:
 Skip link, visible 3px focus rings, every control at least 48px tall, alt text on logos, decorative shapes hidden from screen readers, `aria-current` on navigation, and reduced-motion support throughout. axe-core reports zero WCAG 2.1 A/AA violations on every page in both themes. Tested at 320, 360, 390, 768, 1024, 1440, 1920 and 2560px with no horizontal scrolling.
 
 ## Rules we followed
-Official GDG logo used unaltered (colour in light mode, dark-background version in dark mode, outlined version in the header). The RVCE logo appears only as a small "Hosted at" mark in the footer. The footer says the site is not an official Google product. Fonts, icons and logos are credited. All data is sample data, and there is no backend, analytics, RSVP counter or comments.
+Official GDG logo files used unaltered (colour in light mode, dark-background version in dark mode, outlined version in the header). On Home, the two halves of the mark frame the chapter name as `<GDG RVCE>`: the original file is cropped by its container, never redrawn or recoloured, and the complete mark stays in the header, intro and footer. The RVCE logo appears only as a small "Hosted at" mark in the footer. The footer says the site is not an official Google product. Fonts, icons and logos are credited. All data is sample data, and there is no backend, analytics, RSVP counter or comments.
 
 ## Built with
 Next.js 15 (static export), React 19, Tailwind CSS 4, lucide-react, and Google Sans Flex and Google Sans Code (SIL OFL), deployed on Vercel.

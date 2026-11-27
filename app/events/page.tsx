@@ -9,7 +9,7 @@ export default function EventsPage() {
   const { upcoming, past } = splitEvents();
   return (
     <div className="mx-auto max-w-6xl px-4 pt-10 md:pt-14">
-      <p className="mb-2 font-mono text-sm font-medium text-muted">// workshops, talks, study jams, hackathons</p>
+      <p className="mb-2 font-mono text-sm font-medium text-muted">// Workshops, Talks, Study Jams, Hackathons</p>
       <h1 className="mb-3 text-5xl font-extrabold tracking-tight md:text-6xl">
         <Braces left="red" right="yellow">Events</Braces>
       </h1>

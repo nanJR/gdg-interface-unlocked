@@ -163,8 +163,18 @@ body {
 .filled .brace { color: var(--a-on); opacity: 0.75; }
 
 /* ---------- Welcome headline ---------- */
-.welcome-word { display: inline-flex; white-space: nowrap; font-size: clamp(2.8rem, 13vw, 8rem); }
-.welcome-word + .welcome-word { margin-left: 0.3em; }
+.welcome-row {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: center;
+  font-size: clamp(2.1rem, 10.5vw, 7.5rem); line-height: 1.05;
+}
+.welcome-word { display: inline-flex; white-space: nowrap; }
+.welcome-word + .welcome-word { margin-left: 0.28em; }
+.welcome-half { display: inline-flex; margin: 0 0.18em; --c: inherit; }
+.welcome-half.welcome-letter { animation-name: half-in; }
+@keyframes half-in {
+  from { opacity: 0; transform: translateX(var(--from)); }
+  to { opacity: 1; transform: none; }
+}
 .welcome-letter {
   display: inline-block;
   font-size: inherit;
