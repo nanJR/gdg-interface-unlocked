@@ -24,10 +24,9 @@ const SIZE: Record<Kind, [number, number]> = {
 // the first two on every page are the globe and the row of circles, then a mix
 const ORDER: Kind[] = ["globe", "circles", "term", "arrow", "braces", "puzzle", "prompt", "arches", "quotes", "slashes", "frame", "term", "semicolon", "sparkle", "cups", "pill", "prompt"];
 const COMMANDS: Record<string, string[]> = {
-  // real git commands that work as typed in Windows Command Prompt or PowerShell
-  blue: ["git add .", "git commit -m \"hi\"", "git push origin main"],
-  red: ["git fetch --all", "git pull origin main", "git switch -c events"],
-  green: ["git shortlog -sn", "git log --oneline", "git branch -a"],
+  blue: ["gdg join --campus rvce", "npm run build", "git push origin main"],
+  red: ["gdg events --upcoming", "register --event flutter", "open hackathon.md"],
+  green: ["gdg team --core", "say hi", "git log --oneline"],
 };
 
 function Doodle({ kind, tint, i }: { kind: Kind; tint: string; i: number }) {
