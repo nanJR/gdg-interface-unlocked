@@ -6,9 +6,10 @@ import { createPortal, flushSync } from "react-dom";
 /*
  * Theme switch with a "sky sweep":
  * - The site always opens in the visitor's system theme (nothing is stored).
- * - Switching to light: a sun rises on the left, arcs across the screen, and the
- *   page turns light behind it from left to right. Switching to dark: a crescent
- *   moon does the same and the page turns dark as it passes.
+ * - Switching to light: a sun rises on the left and climbs to the top-right
+ *   corner, where it parks half visible; the page turns light behind it from
+ *   left to right and the wipe finishes as it lands. Switching to dark: a
+ *   crescent moon does the same. It then fades away.
  * - Built on the View Transitions API: the new theme is revealed with a clip-path
  *   wipe that follows the sun/moon. Browsers without it get the sun/moon pass
  *   with the swap at the halfway point. Reduced motion: instant switch.
@@ -91,15 +92,15 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         const t = doc.startViewTransition(() => flushSync(apply));
         await t.finished;
       } else {
-        // fallback: fly the sun/moon across and swap at the halfway point
+        // fallback: fly the sun/moon up to the top-right corner and swap at the halfway point
         const el = document.getElementById("celestial");
         const anim = el?.animate(
           [
-            { transform: "translate(calc(-1 * var(--cel)), calc(70vh - var(--cel) / 2))" },
-            { transform: "translate(calc(50vw - var(--cel) / 2), calc(30vh - var(--cel) / 2))" },
-            { transform: "translate(100vw, calc(70vh - var(--cel) / 2))" },
+            { transform: "translate(calc(-1 * var(--cel) / 2), calc(72vh - var(--cel) / 2))", opacity: 0.42 },
+            { transform: "translate(calc(100vw - var(--cel) / 2), 0)", opacity: 0.42, offset: 0.72 },
+            { transform: "translate(calc(100vw - var(--cel) / 2), 0)", opacity: 0 },
           ],
-          { duration: DURATION, easing: "cubic-bezier(0.45, 0.05, 0.55, 0.95)" },
+          { duration: DURATION * 1.42, easing: "cubic-bezier(0.45, 0.05, 0.55, 0.95)" },
         );
         setTimeout(apply, DURATION / 2);
         await anim?.finished;

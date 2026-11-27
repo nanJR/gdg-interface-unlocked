@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TeamCard } from "@/components/TeamCard";
 import { Braces } from "@/components/ui";
+import { TypeTitle } from "@/components/TypeTitle";
 import { FourDots, Asterisk } from "@/components/Shapes";
 import { team, teamGroups, type Accent } from "@/lib/data";
 
@@ -19,9 +20,9 @@ export default function TeamPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-10 md:pt-14">
       {/* retro dialog, borrowed from the chapter's own "Meet the core team" posts */}
-      <section aria-labelledby="team-title" className="acc-blue relative mx-auto max-w-3xl">
-        <Asterisk className="absolute -right-10 -top-10 hidden size-12 lg:block" color="var(--yellow)" />
-        <FourDots className="absolute -left-10 -bottom-8 hidden size-12 lg:block" />
+      <section aria-labelledby="team-title" className="acc-blue relative mx-auto max-w-5xl">
+        <Asterisk className="absolute -right-10 -top-10 hidden size-12 xl:block" color="var(--yellow)" />
+        <FourDots className="absolute -left-10 -bottom-8 hidden size-12 xl:block" />
         <div className="overflow-hidden rounded-[20px] border-2 border-line bg-surface shadow-lift">
           <div className="flex items-center justify-between border-b-2 border-line bg-[var(--a-fill)] px-4 py-2 text-[var(--a-on)]">
             <span className="font-mono text-sm font-semibold">core_team.exe</span>
@@ -31,9 +32,9 @@ export default function TeamPage() {
               <span className="size-3 rounded-full border-2 border-line bg-g-red" />
             </span>
           </div>
-          <div className="px-6 py-8 text-center md:px-12 md:py-12">
-            <h1 id="team-title" className="text-4xl font-extrabold uppercase tracking-tight md:text-6xl">
-              <Braces left="blue" right="red">Meet the core team</Braces>
+          <div className="px-6 py-8 text-center md:px-10 md:py-12">
+            <h1 id="team-title" className="text-4xl font-extrabold uppercase tracking-tight md:text-[min(5.4vw,3.75rem)] md:whitespace-nowrap">
+              <Braces left="blue" right="red"><TypeTitle text="Meet the core team" /></Braces>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
               Students who give up their Saturdays so you can learn something new. Say hi at any event.

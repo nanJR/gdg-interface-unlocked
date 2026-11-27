@@ -11,7 +11,7 @@ import { FourDots, Asterisk, Hash, Arrow } from "@/components/Shapes";
 import { splitEvents, typeAccent, fmtMonthYear, eventTypes, type Accent } from "@/lib/data";
 
 const community: { label: string; note: string; accent: Accent; href: string; icon: React.ReactNode }[] = [
-  { label: "GDG chapter page", note: "RSVPs", accent: "blue", href: "https://example.com/chapter", icon: <GdgMark className="h-7" alt="" /> },
+  { label: "GDG Chapter Page", note: "RSVPs", accent: "blue", href: "https://example.com/chapter", icon: <GdgMark className="h-7" alt="" /> },
   { label: "Instagram", note: "Posters and recaps", accent: "red", href: "https://example.com/instagram", icon: <Instagram aria-hidden className="size-8" strokeWidth={1.75} /> },
   { label: "LinkedIn", note: "Announcements", accent: "yellow", href: "https://example.com/linkedin", icon: <Linkedin aria-hidden className="size-8" strokeWidth={1.75} /> },
   { label: "GitHub", note: "Workshop code", accent: "green", href: "https://example.com/github", icon: <Github aria-hidden className="size-8" strokeWidth={1.75} /> },

@@ -172,7 +172,7 @@ body {
 }
 .welcome-word { display: inline-flex; white-space: nowrap; }
 .welcome-word + .welcome-word { margin-left: 0.28em; }
-.welcome-half { display: inline-flex; margin: 0 0.1em; position: relative; top: -0.08em; --c: inherit; }
+.welcome-half { pointer-events: none; display: inline-flex; margin: 0 0.1em; position: relative; top: -0.08em; --c: inherit; }
 .welcome-half.welcome-letter { animation-name: half-in; }
 @keyframes half-in {
   from { opacity: 0; transform: translateX(var(--from)); }
@@ -223,20 +223,6 @@ body {
 .intro-playing body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .intro, .guide-layer { display: none !important; } }
 
-/* ---------- Gentle floating for vertical icons ---------- */
-.icon-float { animation: icon-float 4.8s var(--ease-standard) infinite alternate; }
-li:nth-child(2n) .icon-float { animation-delay: -1.6s; }
-li:nth-child(3n) .icon-float { animation-delay: -3.1s; }
-@keyframes icon-float {
-  from { transform: translateY(2px) rotate(-4deg); }
-  to { transform: translateY(-3px) rotate(4deg); }
-}
-.guide-float { animation: guide-float 7s ease-in-out infinite alternate; transform-origin: 50% 50%; }
-@keyframes guide-float {
-  from { transform: translate(-8px, 6px) rotate(-3deg); }
-  to { transform: translate(8px, -10px) rotate(3deg); }
-}
-@media (prefers-reduced-motion: reduce) { .icon-float, .guide-float { animation: none; } }
 summary::-webkit-details-marker { display: none; }
 
 /* ---------- Theme toggle + sun/moon sweep ---------- */
@@ -277,21 +263,26 @@ html.theme-sweeping::view-transition-new(page) {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
 }
+/* The sun/moon rises from the lower left and parks with its centre on the top-right corner of the
+   screen, so half of it is visible, at the moment the wipe completes. It holds there briefly and fades. */
 html.theme-sweeping::view-transition-group(celestial) {
   animation:
     sky-x 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) both,
-    sky-y 1.3s linear both;
+    sky-y 1.3s cubic-bezier(0.25, 0.6, 0.45, 1) both;
 }
 html.theme-sweeping::view-transition-old(celestial) { display: none; }
-html.theme-sweeping::view-transition-new(celestial) { animation: none; }
+html.theme-sweeping::view-transition-new(celestial) { animation: sky-park 1.85s linear both; }
 @keyframes sky-x {
   from { translate: calc(-1 * var(--cel) / 2) 0; }
   to { translate: calc(100vw - var(--cel) / 2) 0; }
 }
 @keyframes sky-y {
-  0% { transform: translateY(calc(70vh - var(--cel) / 2)); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
-  50% { transform: translateY(calc(30vh - var(--cel) / 2)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
-  100% { transform: translateY(calc(70vh - var(--cel) / 2)); }
+  from { transform: translateY(calc(72vh - var(--cel) / 2)); }
+  to { transform: translateY(0); }
+}
+@keyframes sky-park {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* the welcome heading animates once per page load (Intro adds .welcome-played) */
@@ -299,3 +290,118 @@ html.theme-sweeping::view-transition-new(celestial) { animation: none; }
 /* controls and decorative images never get a text-selection highlight from quick repeated clicks */
 button, nav a, .lift, .theme-btn, .welcome-half, .welcome-half img, summary { -webkit-user-select: none; user-select: none; }
 img { -webkit-user-drag: none; }
+
+/* ---------- Typing cursor (Team title) ---------- */
+.type-caret { display: inline-block; position: relative; width: 0; height: 1em; vertical-align: -0.12em; }
+.type-caret::after {
+  content: ""; position: absolute; left: 0.04em; top: 0; bottom: 0; width: 0.09em;
+  border-radius: 0.05em; background: var(--blue);
+  animation: caret-blink 1.06s steps(1, end) infinite;
+}
+.type-caret.is-typing::after { animation: none; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/* ---------- Page change: zoom out, slide, zoom in (see RouteTransitions.tsx) ---------- */
+html.nav-transition { --nav-t: 0.82s; }
+html.nav-transition .vt-header { view-transition-name: site-header; }
+html.nav-transition .vt-tabs { view-transition-name: site-tabs; }
+html.nav-transition .vt-pill { view-transition-name: nav-pill; }
+html.nav-transition .vt-tpill { view-transition-name: tab-pill; }
+html.nav-transition .vt-label-0 { view-transition-name: nav-label-0; }
+html.nav-transition .vt-label-1 { view-transition-name: nav-label-1; }
+html.nav-transition .vt-label-2 { view-transition-name: nav-label-2; }
+html.nav-transition .vt-ticon-0 { view-transition-name: tab-icon-0; }
+html.nav-transition .vt-ticon-1 { view-transition-name: tab-icon-1; }
+html.nav-transition .vt-ticon-2 { view-transition-name: tab-icon-2; }
+
+/* the "desk" the page cards sit on while zoomed out */
+html.nav-transition::view-transition { background: var(--surface-2); }
+html.nav-transition::view-transition-group(root) { animation: none; }
+html.nav-transition::view-transition-old(root),
+html.nav-transition::view-transition-new(root) {
+  mix-blend-mode: normal;
+  transform-origin: 50% 50vh;
+  box-shadow: 0 0 0 2px var(--line), 6px 8px 0 0 var(--shadow);
+  animation-duration: var(--nav-t);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+html.nav-transition::view-transition-old(root) { animation-name: card-out; }
+html.nav-transition::view-transition-new(root) { animation-name: card-in; }
+html.nav-transition[data-nav-dir="back"]::view-transition-old(root) { animation-name: card-out-back; }
+html.nav-transition[data-nav-dir="back"]::view-transition-new(root) { animation-name: card-in-back; }
+
+@keyframes card-out {
+  0% { transform: none; border-radius: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  30% { transform: scale(0.84); border-radius: 28px; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  72%, 100% { transform: translateX(-104%) scale(0.84); border-radius: 28px; }
+}
+@keyframes card-in {
+  0%, 30% { transform: translateX(104%) scale(0.84); border-radius: 28px; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  72% { transform: scale(0.84); border-radius: 28px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  100% { transform: none; border-radius: 0; }
+}
+@keyframes card-out-back {
+  0% { transform: none; border-radius: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  30% { transform: scale(0.84); border-radius: 28px; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  72%, 100% { transform: translateX(104%) scale(0.84); border-radius: 28px; }
+}
+@keyframes card-in-back {
+  0%, 30% { transform: translateX(-104%) scale(0.84); border-radius: 28px; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  72% { transform: scale(0.84); border-radius: 28px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  100% { transform: none; border-radius: 0; }
+}
+
+/* header and tab bar stay put; their text just cross-fades */
+html.nav-transition::view-transition-group(site-header),
+html.nav-transition::view-transition-group(site-tabs) { animation: none; }
+html.nav-transition::view-transition-old(site-header),
+html.nav-transition::view-transition-old(site-tabs) { animation: none; opacity: 0; }
+html.nav-transition::view-transition-new(site-header),
+html.nav-transition::view-transition-new(site-tabs) { animation: none; }
+
+/* the nav pill: shrink to a dot, travel, grow, changing colour on the way */
+html.nav-transition::view-transition-group(nav-pill),
+html.nav-transition::view-transition-group(tab-pill) {
+  box-sizing: border-box;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  animation: pill-move var(--nav-t) linear both, pill-colour var(--nav-t) linear both;
+}
+html.nav-transition::view-transition-old(nav-pill), html.nav-transition::view-transition-new(nav-pill),
+html.nav-transition::view-transition-old(tab-pill), html.nav-transition::view-transition-new(tab-pill) { display: none; }
+@keyframes pill-move {
+  0% {
+    transform: translate(var(--p0x), var(--p0y)); width: var(--p0w); height: var(--ph);
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  26% {
+    transform: translate(calc(var(--p0x) + (var(--p0w) - var(--ph) * 0.6) / 2), calc(var(--p0y) + var(--ph) * 0.2));
+    width: calc(var(--ph) * 0.6); height: calc(var(--ph) * 0.6);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  70% {
+    transform: translate(calc(var(--p1x) + (var(--p1w) - var(--ph) * 0.6) / 2), calc(var(--p1y) + var(--ph) * 0.2));
+    width: calc(var(--ph) * 0.6); height: calc(var(--ph) * 0.6);
+    animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+  100% { transform: translate(var(--p1x), var(--p1y)); width: var(--p1w); height: var(--ph); }
+}
+@keyframes pill-colour {
+  0%, 30% { background-color: var(--pc0); }
+  66%, 100% { background-color: var(--pc1); }
+}
+/* staying on the same tab (e.g. Events -> an event page): the pill doesn't move */
+html.nav-transition.pill-still::view-transition-group(nav-pill),
+html.nav-transition.pill-still::view-transition-group(tab-pill) { animation: none; border: 0; }
+html.nav-transition.pill-still::view-transition-old(nav-pill),
+html.nav-transition.pill-still::view-transition-new(nav-pill),
+html.nav-transition.pill-still::view-transition-old(tab-pill),
+html.nav-transition.pill-still::view-transition-new(tab-pill) { display: block; animation: none; }
+html.nav-transition.pill-still::view-transition-old(nav-pill),
+html.nav-transition.pill-still::view-transition-old(tab-pill) { opacity: 0; }
+
+/* labels and tab icons cross-fade with the pill (they sit above it) */
+html.nav-transition::view-transition-group(*) { animation-duration: var(--nav-t); }
+/* the live "after" snapshot would otherwise show the old pill fading out via its colour transition */
+html.nav-transition [data-pill-slot] { transition: none; }

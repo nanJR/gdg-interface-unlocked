@@ -14,34 +14,33 @@ const words: { ch: string; c: string }[][] = [
   ],
 ];
 
-/* Measured from the files: where the gap between "<" and ">" sits, as a share of the image width. */
+/* Measured from the files. The light and dark marks are drawn at slightly different proportions,
+   so both sit in one fixed-width frame: the outer tip of each "<"/">" lines up with the frame edge,
+   and switching theme never moves the letters. */
+const W = 0.84; // visible width of each half, in em
 const MARKS = {
-  light: { src: "/brand/gdg-mark.png", ratio: 800 / 404, left: 0.445, right: 0.445, cls: "dark:hidden" },
-  dark: { src: "/brand/gdg-mark-dark.png", ratio: 900 / 492, left: 0.44, right: 0.44, cls: "hidden dark:inline-block" },
+  light: { src: "/brand/gdg-mark.png", h: 0.95, inset: 0, cls: "dark:hidden" },
+  dark: { src: "/brand/gdg-mark-dark.png", h: 0.947, inset: (9 / 492) * 0.947, cls: "hidden dark:block" },
 };
-const H = 0.95; // mark height relative to the heading font size: taller than the letters, so it encloses the name
 
 function Half({ side, i }: { side: "left" | "right"; i: number }) {
   return (
     <span className="welcome-letter welcome-half" style={{ "--i": i, "--from": side === "left" ? "-24px" : "24px" } as CSSProperties}>
-      {(["light", "dark"] as const).map((k) => {
-        const m = MARKS[k];
-        return (
-          <span
-            key={k}
-            className={`relative overflow-hidden align-middle ${m.cls === "dark:hidden" ? "inline-block dark:hidden" : m.cls}`}
-            style={{ height: `${H}em`, width: `${H * m.ratio * m[side]}em` }}
-          >
+      <span className="relative inline-block overflow-hidden align-middle" style={{ height: "0.95em", width: `${W}em` }}>
+        {(["light", "dark"] as const).map((k) => {
+          const m = MARKS[k];
+          return (
             <img
+              key={k}
               draggable={false}
               src={m.src}
               alt=""
-              className="absolute top-0 max-w-none"
-              style={{ height: `${H}em`, width: "auto", [side]: 0 }}
+              className={`absolute top-0 max-w-none ${m.cls}`}
+              style={{ height: `${m.h}em`, width: "auto", [side]: `${-m.inset}em` }}
             />
-          </span>
-        );
-      })}
+          );
+        })}
+      </span>
     </span>
   );
 }

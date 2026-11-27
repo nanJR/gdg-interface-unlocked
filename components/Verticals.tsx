@@ -192,7 +192,7 @@ export function Verticals() {
             ref={(el) => { guides.current[i] = el; }}
             className="absolute left-1/2 top-1/2 -ml-[min(36vw,260px)] -mt-[min(36vw,260px)] size-[min(72vw,520px)] opacity-0 will-change-transform"
           >
-            <GuideShape id={v.id} className="guide-float size-full" />
+            <GuideShape id={v.id} className="size-full" />
           </div>
         ))}
       </div>
@@ -210,11 +210,6 @@ export function Verticals() {
             className={`acc-${v.accent} flex md:min-h-[62vh] md:items-center ${i % 2 ? "md:justify-end" : ""}`}
           >
             <article className="w-full max-w-xl border-l-4 border-[var(--a-solid)] py-6 pl-5 md:py-10 md:pl-8">
-              <div className="mb-3 flex items-center gap-3">
-                <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border-2 border-line bg-surface shadow-soft">
-                  <GuideShape id={v.id} className="icon-float size-11" />
-                </span>
-              </div>
               <h3 className="text-3xl font-bold tracking-tight md:text-5xl">
                 {v.title}
               </h3>
