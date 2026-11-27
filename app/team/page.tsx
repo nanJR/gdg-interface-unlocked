@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TeamCard } from "@/components/TeamCard";
+import { TeamScroller } from "@/components/TeamScroller";
 import { Braces } from "@/components/ui";
 import { TypeTitle } from "@/components/TypeTitle";
 import { FourDots, Asterisk } from "@/components/Shapes";
@@ -40,14 +41,25 @@ export default function TeamPage() {
           const people = team.filter((m) => m.team === name);
           // three across for groups of three, two across otherwise, so every row is full
           const cols = people.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2 lg:max-w-4xl";
+          const header = (
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h2 id={`g-${gi}`} className="text-3xl font-bold tracking-tight">
+                {name}
+              </h2>
+              <p className="text-muted">{blurb}</p>
+            </div>
+          );
+          // the development and open source leads sit in a row that scrolls sideways
+          if (name === "Development & Open Source") {
+            return (
+              <section key={name} aria-labelledby={`g-${gi}`} className="mt-16">
+                <TeamScroller people={people} label={name} header={header} />
+              </section>
+            );
+          }
           return (
             <section key={name} aria-labelledby={`g-${gi}`} className="mt-16">
-              <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <h2 id={`g-${gi}`} className="text-3xl font-bold tracking-tight">
-                  {name}
-                </h2>
-                <p className="text-muted">{blurb}</p>
-              </div>
+              <div className="mb-5">{header}</div>
               <ul className={`grid gap-5 sm:grid-cols-2 ${cols}`}>
                 {people.map((m) => (
                   <li key={m.name}><TeamCard m={m} i={n++} /></li>

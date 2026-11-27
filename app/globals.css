@@ -528,3 +528,6 @@ html.nav-transition::view-transition-group(tab-icon-0), html.nav-transition::vie
 }
 /* G, D, G lean from near their feet, like a head tilting onto a shoulder */
 .welcome-tilt { transform-origin: 50% 92%; }
+
+/* sideways team row: thin scrollbar that matches the theme */
+.team-scroller { scrollbar-width: thin; scrollbar-color: var(--line-soft, #9aa0a6) transparent; }
