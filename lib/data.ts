@@ -51,8 +51,8 @@ export const events: GdgEvent[] = [
     ],
     bring: ["A laptop with Flutter installed (guide sent after you register)", "A USB cable for your phone"],
     speakers: [
-      { name: "Attiguppe Adolf", role: "Chapter Lead, sample chapter" },
-      { name: "Pattangere Partha", role: "Android & Flutter mentor" },
+      { name: "Attiguppe Adolf", role: "GDG Lead" },
+      { name: "Pattangere Partha", role: "Development Lead" },
     ],
     registerUrl: "https://example.com/register/flutter-from-zero",
   },
@@ -74,7 +74,7 @@ export const events: GdgEvent[] = [
       { time: "18:15", item: "Open questions" },
     ],
     bring: ["A laptop and a stable internet connection"],
-    speakers: [{ name: "Basavangudi Basava", role: "Study Jam facilitator" }],
+    speakers: [{ name: "Basavangudi Basava", role: "AI/ML Lead" }],
     registerUrl: "https://example.com/register/gemini-study-jam",
   },
   {
@@ -94,8 +94,8 @@ export const events: GdgEvent[] = [
       { time: "17:40", item: "Q&A" },
     ],
     speakers: [
-      { name: "Who Dis", role: "Final-year CSE, OSS contributor" },
-      { name: "Doddaanekundi Devaraj", role: "Design Lead, sample chapter" },
+      { name: "Who Dis", role: "Open Source Lead" },
+      { name: "Koramangala Kavya", role: "Open Source Lead" },
     ],
     registerUrl: "https://example.com/register/campus-to-oss",
   },
@@ -132,7 +132,7 @@ export const events: GdgEvent[] = [
     summary: "Building Android screens with Jetpack Compose, one small app at a time.",
     description: "An evening of hands-on Android UI building with Jetpack Compose.",
     agenda: [],
-    speakers: [{ name: "Pattangere Partha", role: "Android & Flutter mentor" }],
+    speakers: [{ name: "Pattangere Partha", role: "Development Lead" }],
     registerUrl: "https://example.com/register/compose-camp",
     recap:
       "Most people walked in having never opened Android Studio and walked out with a working profile-card app. The favourite moment was the live preview: change one line, watch the screen update.",
@@ -148,7 +148,7 @@ export const events: GdgEvent[] = [
     summary: "Deploying a first web app to the cloud, together.",
     description: "A guided lab night on deploying a simple web app.",
     agenda: [],
-    speakers: [{ name: "Basavangudi Basava", role: "Study Jam facilitator" }],
+    speakers: [{ name: "Basavangudi Basava", role: "AI/ML Lead" }],
     registerUrl: "https://example.com/register/cloud-study-jam",
   },
   {
@@ -162,7 +162,7 @@ export const events: GdgEvent[] = [
     summary: "Our welcome session for first-years: who we are and what the year looks like.",
     description: "The kick-off session for the year.",
     agenda: [],
-    speakers: [{ name: "Attiguppe Adolf", role: "Chapter Lead, sample chapter" }],
+    speakers: [{ name: "Attiguppe Adolf", role: "GDG Lead" }],
     registerUrl: "https://example.com/register/hello",
   },
   {
@@ -206,28 +206,64 @@ export const fmtTime = (iso: string) =>
 export const fmtMonthYear = (iso: string) =>
   new Intl.DateTimeFormat("en-IN", { month: "short", year: "numeric", timeZone: tz }).format(new Date(iso));
 
+export type TeamGroup = "Chapter" | "Development & Open Source" | "AI/ML & Cloud" | "Research" | "Contests & CTFs";
+type LinkLabel = "LinkedIn" | "GitHub" | "LeetCode";
+
 export type Member = {
   name: string;
   role: string;
-  team: "Leads" | "Tech" | "Design" | "Community";
+  team: TeamGroup;
   bio: string;
   accent: Accent;
-  links: { label: "GitHub" | "LinkedIn" | "Portfolio"; href: string }[];
+  links: { label: LinkLabel; href: string }[];
 };
 
+// sample people and placeholder links. Everyone has LinkedIn; open source leads also have GitHub;
+// the competitive programming lead also has LeetCode.
+const li = (h: string) => ({ label: "LinkedIn" as const, href: `https://example.com/${h}-linkedin` });
+const gh = (h: string) => ({ label: "GitHub" as const, href: `https://example.com/${h}-github` });
+const lc = (h: string) => ({ label: "LeetCode" as const, href: `https://example.com/${h}-leetcode` });
+
 export const team: Member[] = [
-  { name: "Attiguppe Adolf", role: "Chapter Lead", team: "Leads", accent: "blue", bio: "Third-year ISE. Believes every workshop should end with something running on your phone.", links: [{ label: "GitHub", href: "https://example.com/adolf" }, { label: "LinkedIn", href: "https://example.com/adolf-in" }] },
-  { name: "Jayanagar Jagdish", role: "Co-Lead", team: "Leads", accent: "red", bio: "Runs on filter coffee and hackathon pizza. Ask them about Kubernetes at your own risk.", links: [{ label: "LinkedIn", href: "https://example.com/jagdish-in" }] },
-  { name: "Pattangere Partha", role: "Android & Flutter Lead", team: "Tech", accent: "green", bio: "Has rebuilt the same to-do app in six frameworks. Still thinks Flutter wins.", links: [{ label: "GitHub", href: "https://example.com/partha" }] },
-  { name: "Basavangudi Basava", role: "Cloud & AI Lead", team: "Tech", accent: "yellow", bio: "Turns scary docs into friendly Study Jams. Keeps a list of every error message they've seen.", links: [{ label: "GitHub", href: "https://example.com/basava" }, { label: "Portfolio", href: "https://example.com/basava-site" }] },
-  { name: "Sakleshpur Satisha", role: "Web Lead", team: "Tech", accent: "blue", bio: "Will review your CSS whether you asked or not. Gently.", links: [{ label: "GitHub", href: "https://example.com/satisha" }] },
-  { name: "Doddaanekundi Devaraj", role: "Design Lead", team: "Design", accent: "red", bio: "Sketches in the margins of every lecture. Made the curly braces a thing.", links: [{ label: "Portfolio", href: "https://example.com/devaraj-site" }, { label: "LinkedIn", href: "https://example.com/devaraj-in" }] },
-  { name: "Richmond Town Ravi", role: "Visual Designer", team: "Design", accent: "green", bio: "Posters, stickers, slides. If it has four colours, they probably drew it.", links: [{ label: "Portfolio", href: "https://example.com/ravi-site" }] },
-  { name: "John Doe", role: "Events Lead", team: "Community", accent: "yellow", bio: "Knows which seminar hall has working sockets. That's a superpower here.", links: [{ label: "LinkedIn", href: "https://example.com/johndoe-in" }] },
-  { name: "Who Dis", role: "Outreach Lead", team: "Community", accent: "blue", bio: "Final-year CSE and open source regular. Will help you find your first issue.", links: [{ label: "GitHub", href: "https://example.com/whodis" }] },
+  { name: "Attiguppe Adolf", role: "GDG Lead", team: "Chapter", accent: "blue", links: [li("adolf")],
+    bio: "Third-year ISE and keeper of the chapter calendar. Has never met a free Saturday they couldn't turn into a workshop." },
+  { name: "John Doe", role: "Events Lead", team: "Chapter", accent: "green", links: [li("johndoe")],
+    bio: "Knows which seminar hall has working sockets and which projector needs a gentle tap. A genuine superpower here." },
+
+  { name: "Sakleshpur Satisha", role: "Development Lead", team: "Development & Open Source", accent: "blue", links: [li("satisha"), gh("satisha")],
+    bio: "Ships side projects faster than they can name them. Currently working on final_final_v7." },
+  { name: "Pattangere Partha", role: "Development Lead", team: "Development & Open Source", accent: "red", links: [li("partha"), gh("partha")],
+    bio: "Has rebuilt the same to-do app in six frameworks. The to-do list itself remains untouched." },
+  { name: "Who Dis", role: "Open Source Lead", team: "Development & Open Source", accent: "yellow", links: [li("whodis"), gh("whodis")],
+    bio: "Final-year CSE with more merged pull requests than unread emails. Will help you find your first good first issue." },
+  { name: "Koramangala Kavya", role: "Open Source Lead", team: "Development & Open Source", accent: "green", links: [li("kavya"), gh("kavya")],
+    bio: "Reads changelogs for fun. Believes a good README is an act of kindness, and has gentle notes on yours." },
+
+  { name: "Basavangudi Basava", role: "AI/ML Lead", team: "AI/ML & Cloud", accent: "yellow", links: [li("basava")],
+    bio: "Turns scary papers into friendly Study Jams. Once asked a model to explain a joke and is still waiting for the punchline." },
+  { name: "Jayanagar Jagdish", role: "Cloud Computing Lead", team: "AI/ML & Cloud", accent: "blue", links: [li("jagdish")],
+    bio: "Runs on filter coffee and free-tier credits. Ask them about Kubernetes at your own risk." },
+  { name: "Hebbal Harish", role: "Cloud Computing Lead", team: "AI/ML & Cloud", accent: "green", links: [li("harish")],
+    bio: "Has deployed hello world to more regions than they've visited. Billing alerts always on, no exceptions." },
+
+  { name: "Doddaanekundi Devaraj", role: "Research Lead", team: "Research", accent: "red", links: [li("devaraj")],
+    bio: "Reads papers so you don't have to, then convinces you to read just one. Forty tabs open, all of them important." },
+  { name: "Malleshwaram Manju", role: "Research Lead", team: "Research", accent: "yellow", links: [li("manju")],
+    bio: "Turns a 'what if' into an experiment by Friday. Their lab notebook is tidier than most of our code." },
+
+  { name: "Richmond Town Ravi", role: "Competitive Programming Lead", team: "Contests & CTFs", accent: "red", links: [li("ravi"), lc("ravi")],
+    bio: "Solves a problem before breakfast every day. Still calls every hard problem \"just a greedy one\"." },
+  { name: "Yelahanka Yamuna", role: "Cybersecurity Lead", team: "Contests & CTFs", accent: "blue", links: [li("yamuna")],
+    bio: "Breaks things for a living, politely and with permission. Please stop using password123. Yes, you." },
 ];
 
-export const teamGroups: Member["team"][] = ["Leads", "Tech", "Design", "Community"];
+export const teamGroups: { name: TeamGroup; blurb: string }[] = [
+  { name: "Chapter", blurb: "Keep the lights on, the calendar full and the halls booked." },
+  { name: "Development & Open Source", blurb: "Run the build workshops and get your first pull request merged." },
+  { name: "AI/ML & Cloud", blurb: "Study Jams, models and the servers they run on." },
+  { name: "Research", blurb: "Paper reading groups and turning ideas into experiments." },
+  { name: "Contests & CTFs", blurb: "Coding contests and capture-the-flag nights. Bring snacks." },
+];
 
 /* ---------- Club verticals (Home) ---------- */
 export type VerticalId = "dev" | "cp" | "ai" | "cloud" | "security" | "research" | "oss" | "ops";

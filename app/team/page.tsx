@@ -3,17 +3,9 @@ import { TeamCard } from "@/components/TeamCard";
 import { Braces } from "@/components/ui";
 import { TypeTitle } from "@/components/TypeTitle";
 import { FourDots, Asterisk } from "@/components/Shapes";
-import { team, teamGroups, type Accent } from "@/lib/data";
+import { team, teamGroups } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Team" };
-
-const groupAccent: Record<string, Accent> = { Leads: "blue", Tech: "red", Design: "yellow", Community: "green" };
-const groupBlurb: Record<string, string> = {
-  Leads: "Keep the lights on and the calendar full.",
-  Tech: "Run the workshops and write the starter code.",
-  Design: "Posters, slides, stickers and this website.",
-  Community: "Venues, outreach and making newcomers feel at home.",
-};
 
 export default function TeamPage() {
   let n = 0;
@@ -44,21 +36,26 @@ export default function TeamPage() {
       </section>
 
       <div id="team-grid" className="scroll-mt-28">
-        {teamGroups.map((g) => (
-          <section key={g} aria-labelledby={`g-${g}`} className="mt-16">
-            <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <h2 id={`g-${g}`} className="text-3xl font-bold tracking-tight">
-                {g}
-              </h2>
-              <p className="text-muted">{groupBlurb[g]}</p>
-            </div>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {team.filter((m) => m.team === g).map((m) => (
-                <li key={m.name}><TeamCard m={m} i={n++} /></li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {teamGroups.map(({ name, blurb }, gi) => {
+          const people = team.filter((m) => m.team === name);
+          // three across for groups of three, two across otherwise, so every row is full
+          const cols = people.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2 lg:max-w-4xl";
+          return (
+            <section key={name} aria-labelledby={`g-${gi}`} className="mt-16">
+              <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h2 id={`g-${gi}`} className="text-3xl font-bold tracking-tight">
+                  {name}
+                </h2>
+                <p className="text-muted">{blurb}</p>
+              </div>
+              <ul className={`grid gap-5 sm:grid-cols-2 ${cols}`}>
+                {people.map((m) => (
+                  <li key={m.name}><TeamCard m={m} i={n++} /></li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </div>
   );
