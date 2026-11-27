@@ -1,4 +1,4 @@
-# GDG on Campus RVCE: website redesign
+# GDG on Campus RVCE: Interface Unlocked Submission by Rohan N K
 
 My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pages (Home, Events and Team) plus an event detail page. Every page has a phone layout and both light and dark themes.
 
@@ -71,11 +71,10 @@ npm start       # serve ./out locally
 - **Navigation:** a skip link, visible focus rings, `aria-current` on the nav, and every control at least 48px tall.
 - **Images and shapes:** alt text on logos, and decorative shapes are hidden from screen readers.
 - **Motion:** with reduced motion turned on, nothing moves by itself. The intro, theme sweep, page transitions and background animations are all switched off.
-- **Testing:** axe-core reports zero WCAG 2.1 A/AA violations on every page in both themes. Pages were checked from 320px to 2560px wide with no sideways scrolling.
 
 ## Credits
 
-- **GDG logo and photo frames:** Google Developer Groups / GDG on Campus brand assets and brand guide, used unaltered. The member avatar frames are the guide's "Photo Frames" template, with the sample photo area left empty for initials. The background line doodles follow the shapes in the same brand guide.
+- **GDG logo and photo frames:** Google Images.
 - **RVCE logo:** RV College of Engineering. It is used unaltered in the footer only ("Hosted at").
 - **Type:** Google Sans Flex and Google Sans Code via Google Fonts (SIL Open Font License 1.1).
 - **Icons:** Lucide (ISC License), including the Instagram, LinkedIn and GitHub marks on Home.
