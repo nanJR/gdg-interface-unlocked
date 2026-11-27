@@ -24,9 +24,10 @@ const SIZE: Record<Kind, [number, number]> = {
 // the first two on every page are the globe and the row of circles, then a mix
 const ORDER: Kind[] = ["globe", "circles", "term", "arrow", "braces", "puzzle", "prompt", "arches", "quotes", "slashes", "frame", "term", "semicolon", "sparkle", "cups", "pill", "prompt"];
 const COMMANDS: Record<string, string[]> = {
-  blue: ["gdg join --campus rvce", "npm run build", "git push origin main"],
-  red: ["gdg events --upcoming", "register --event flutter", "open hackathon.md"],
-  green: ["gdg team --core", "say hi", "git log --oneline"],
+  // real git commands that work as typed in Windows Command Prompt or PowerShell
+  blue: ["git add .", "git commit -m \"hi\"", "git push origin main"],
+  red: ["git fetch --all", "git pull origin main", "git switch -c events"],
+  green: ["git shortlog -sn", "git log --oneline", "git branch -a"],
 };
 
 function Doodle({ kind, tint, i }: { kind: Kind; tint: string; i: number }) {
@@ -162,6 +163,7 @@ export function Backdrop() {
       });
       const out: Placed[] = [];
       const home = pathname === "/";
+      const noPrompt = home || pathname.startsWith("/team");
       let starred = false;
       const step = vh * 0.4;
       const footer = document.querySelector("footer")?.getBoundingClientRect().top ?? docH;
@@ -169,7 +171,7 @@ export function Backdrop() {
       for (let i = 0, n = 0, y = 96; y < end; i++, y += step) {
         if (busy.some(([a, b]) => y > a && y < b)) continue;
         let kind = ORDER[n % ORDER.length];
-        if (home && kind === "prompt") { n++; kind = ORDER[n % ORDER.length]; } // no prompt tile on Home
+        if (noPrompt && kind === "prompt") { n++; kind = ORDER[n % ORDER.length]; } // no prompt tile on Home or Team
         const [w] = SIZE[kind];
         const side = n % 2;
         n++;

@@ -32,18 +32,13 @@ export function Card({
       data-variant={variant}
       className={cx(
         `acc-${accent} group/card relative rounded-[20px] border-2 border-line shadow-soft`,
-        variant === "filled" ? "bg-[var(--a-fill)] text-[var(--a-on)] filled" : "bg-surface text-ink",
+        // outlined cards paint their colour strip as part of the background, clipped by the browser to the
+        // inside of the rounded border, so no colour can show past the corners
+        variant === "filled" ? "bg-[var(--a-fill)] text-[var(--a-on)] filled" : "card-strip text-ink",
         interactive && "lift",
         className,
       )}
     >
-      {variant === "outlined" && (
-        <>
-          <span aria-hidden className="absolute inset-x-0 top-0 h-2.5 rounded-t-[18px] bg-[var(--a-solid)]" />
-          {/* redraw the outline on top so the colour strip never shows past the rounded corners */}
-          <span aria-hidden className="pointer-events-none absolute -inset-[2px] z-[1] rounded-[20px] border-2 border-line" />
-        </>
-      )}
       {children}
     </Tag>
   );

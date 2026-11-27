@@ -531,3 +531,8 @@ html.nav-transition::view-transition-group(tab-icon-0), html.nav-transition::vie
 
 /* sideways team row: thin scrollbar that matches the theme */
 .team-scroller { scrollbar-width: thin; scrollbar-color: var(--line-soft, #9aa0a6) transparent; }
+
+/* coloured top strip of outlined cards: part of the background, clipped to the inside of the border */
+.card-strip {
+  background: linear-gradient(var(--a-solid) 0 10px, var(--surface) 10px) padding-box;
+}
