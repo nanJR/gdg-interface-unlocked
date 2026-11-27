@@ -38,7 +38,7 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
   - **Bottom tab bar on phones.**
   - **Background shapes on wide screens:** quiet, see-through shapes fill the side margins. Some are little terminal windows typing club commands, and some are line doodles from the GDG brand guide.
 
-Event venues are Civil Seminar Hall and MCA Seminar Hall at RVCE. The event names, dates, people and stats are sample data.
+Event venues are the Civil, MCA, Chemical and ETE Seminar Halls at RVCE. The event names, dates, people and stats are sample data.
 
 ## Run it
 

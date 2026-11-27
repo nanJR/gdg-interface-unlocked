@@ -16,7 +16,7 @@ The four Google colours are used consistently, and each one means something:
 - **One card component** is reused across all three pages, so the site feels like one system.
 - **Background:** the empty side margins hold see-through objects: little terminal windows and prompt tiles with a blue-violet-red frame (a nod to command-line tools like the Gemini CLI) typing short club commands, and line doodles from the GDG brand guide (globe, circles, arches, arrow, `//`, braces, puzzle piece, quotes). They draw in on scroll, and each one has its own tiny, slow idle motion: the globe turns, the star spins, braces rock. Your cursor nudges them away only a little, and they spring back. The terminals type with a blinking cursor. Hidden on phones, and still under reduced motion.
 - **Edges:** the header and footer run the full width. The chapter lockup sits at the far left and "Hosted at" + the RVCE logo at the far right.
-- **Venues:** on-campus events are in the Civil Seminar Hall and the MCA Seminar Hall. Everything else is sample data.
+- **Venues:** on-campus events are in the Civil, MCA, Chemical and ETE Seminar Halls. Everything else is sample data.
 - **Phones** get a bottom tab bar instead of a hamburger menu, because there are only three pages and thumbs reach the bottom of the screen.
 
 ## Motion (Material easing, ~0.3s hovers, transform/opacity only)
