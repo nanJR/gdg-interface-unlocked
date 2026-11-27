@@ -37,9 +37,11 @@ export function Intro() {
     const el = root.current;
     if (!el) return;
     const html = document.documentElement;
+    // the welcome heading animates once per page load, not on every client-side visit to Home
+    const played = window.setTimeout(() => html.classList.add("welcome-played"), 2600);
     if (html.classList.contains("no-intro") || typeof el.animate !== "function") {
       setDone(true);
-      return;
+      return () => window.clearTimeout(played);
     }
     try {
       sessionStorage.setItem("introSeen", "1");

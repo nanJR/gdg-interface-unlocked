@@ -293,3 +293,9 @@ html.theme-sweeping::view-transition-new(celestial) { animation: none; }
   50% { transform: translateY(calc(30vh - var(--cel) / 2)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
   100% { transform: translateY(calc(70vh - var(--cel) / 2)); }
 }
+
+/* the welcome heading animates once per page load (Intro adds .welcome-played) */
+.welcome-played .welcome-letter, .welcome-played .welcome-half.welcome-letter, .welcome-played .welcome-lead { animation: none; }
+/* controls and decorative images never get a text-selection highlight from quick repeated clicks */
+button, nav a, .lift, .theme-btn, .welcome-half, .welcome-half img, summary { -webkit-user-select: none; user-select: none; }
+img { -webkit-user-drag: none; }

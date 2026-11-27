@@ -33,6 +33,7 @@ function Half({ side, i }: { side: "left" | "right"; i: number }) {
             style={{ height: `${H}em`, width: `${H * m.ratio * m[side]}em` }}
           >
             <img
+              draggable={false}
               src={m.src}
               alt=""
               className="absolute top-0 max-w-none"
