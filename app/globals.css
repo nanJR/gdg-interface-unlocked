@@ -165,11 +165,11 @@ body {
 /* ---------- Welcome headline ---------- */
 .welcome-row {
   display: flex; flex-wrap: nowrap; align-items: center; justify-content: center;
-  font-size: clamp(1.75rem, 8.6vw, 6.5rem); line-height: 1.05;
+  font-size: clamp(1.9rem, 9.6vw, 7rem); line-height: 1.05;
 }
 .welcome-word { display: inline-flex; white-space: nowrap; }
 .welcome-word + .welcome-word { margin-left: 0.28em; }
-.welcome-half { display: inline-flex; margin: 0 0.12em; --c: inherit; }
+.welcome-half { display: inline-flex; margin: 0 0.1em; position: relative; top: -0.08em; --c: inherit; }
 .welcome-half.welcome-letter { animation-name: half-in; }
 @keyframes half-in {
   from { opacity: 0; transform: translateX(var(--from)); }
