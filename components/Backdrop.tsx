@@ -15,11 +15,11 @@ import { usePathname } from "next/navigation";
  */
 type Kind =
   | "globe" | "circles" | "arches" | "cups" | "arrow" | "slashes" | "braces" | "pill" | "sparkle" | "frame"
-  | "term" | "prompt" | "puzzle" | "quotes" | "semicolon";
+  | "term" | "prompt" | "puzzle" | "quotes" | "semicolon" | "star";
 const SIZE: Record<Kind, [number, number]> = {
   globe: [120, 120], circles: [140, 44], arches: [136, 44], cups: [136, 30], arrow: [160, 40],
   slashes: [70, 80], braces: [34, 96], pill: [124, 44], sparkle: [64, 64], frame: [150, 110],
-  term: [250, 132], prompt: [72, 72], puzzle: [90, 90], quotes: [96, 56], semicolon: [30, 84],
+  term: [250, 132], prompt: [72, 72], puzzle: [90, 90], quotes: [96, 56], semicolon: [30, 84], star: [48, 48],
 };
 // the first two on every page are the globe and the row of circles, then a mix
 const ORDER: Kind[] = ["globe", "circles", "term", "arrow", "braces", "puzzle", "prompt", "arches", "quotes", "slashes", "frame", "term", "semicolon", "sparkle", "cups", "pill", "prompt"];
@@ -68,6 +68,8 @@ function Doodle({ kind, tint, i }: { kind: Kind; tint: string; i: number }) {
       return <path className="doodle-tint draw" pathLength={1} strokeWidth={4} d="M32 2C34 22 42 30 62 32C42 34 34 42 32 62C30 42 22 34 2 32C22 30 30 22 32 2Z" />;
     case "frame": // the brand guide's speech frame with a notched corner
       return <path className={ink} pathLength={1} d="M20 2h70a14 14 0 0 1 14 14v6a10 10 0 0 0 10 10h16a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18H20a18 18 0 0 1-18-18V20A18 18 0 0 1 20 2z" />;
+    case "star": // the hero's green asterisk, parked just below the first terminal
+      return <path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18" stroke="#34a853" strokeWidth="8" strokeLinecap="round" fill="none" />;
     case "puzzle":
       return <path className="doodle-tint draw" pathLength={1} strokeWidth={4} d="M8 22h18a10 10 0 1 1 20 0h18v18a10 10 0 1 0 0 20v18H46a10 10 0 1 1-20 0H8V60a10 10 0 1 0 0-20z" />;
     case "quotes":
@@ -119,9 +121,10 @@ function Doodle({ kind, tint, i }: { kind: Kind; tint: string; i: number }) {
             <text key={l} className="term-text" x="16" y={56 + k * 24} style={{ animationDelay: `${0.4 + k * 0.5}s` }}>
               <tspan fill={`url(#${g})`} fontWeight="700">&gt; </tspan>
               {l}
+              {/* the cursor is the next character on the last line, so it always sits right after the text */}
+              {k === lines.length - 1 && <tspan className="term-cursor" fill={`url(#${g})`} dx="2">▌</tspan>}
             </text>
           ))}
-          <rect className="term-cursor" x={16 + (lines[2].length + 2) * 7.4} y="98" width="8" height="15" fill={`url(#${g})`} />
         </>
       );
     }
@@ -158,19 +161,28 @@ export function Backdrop() {
         return [r.top - top0 - vh * 0.3, r.bottom - top0 + vh * 0.1];
       });
       const out: Placed[] = [];
+      const home = pathname === "/";
+      let starred = false;
       const step = vh * 0.4;
       const footer = document.querySelector("footer")?.getBoundingClientRect().top ?? docH;
       const end = footer - top0 - 140;
       for (let i = 0, n = 0, y = 96; y < end; i++, y += step) {
         if (busy.some(([a, b]) => y > a && y < b)) continue;
-        const kind = ORDER[n % ORDER.length];
+        let kind = ORDER[n % ORDER.length];
+        if (home && kind === "prompt") { n++; kind = ORDER[n % ORDER.length]; } // no prompt tile on Home
         const [w] = SIZE[kind];
         const side = n % 2;
         n++;
         const width = (w + 8) * scale;
         const inGutter = gutter > width + 24;
         const x = inGutter ? Math.max(12, (gutter - width) / 2 + ((i * 37) % 48) - 24) : -width * 0.42;
-        out.push({ kind, scale, depth: 0.04 + ((i * 7) % 5) * 0.02, key: `${pathname}-${i}`, top: y + ((i * 53) % 60), left: side ? vw - x - width : x });
+        const top = y + ((i * 53) % 60);
+        const left = side ? vw - x - width : x;
+        out.push({ kind, scale, depth: 0.04 + ((i * 7) % 5) * 0.02, key: `${pathname}-${i}`, top, left });
+        if (home && kind === "term" && !starred) {
+          starred = true;
+          out.push({ kind: "star", scale: scale * 0.9, depth: 0.04, key: `${pathname}-star`, top: top + (SIZE.term[1] + 8) * scale + 18, left: left + width * 0.12 });
+        }
       }
       setItems(out);
     };
@@ -217,15 +229,15 @@ export function Backdrop() {
         // cursor push: the closer the pointer, the harder the shove
         const dx = cx - px, dy = cy - py;
         const d = Math.hypot(dx, dy);
-        const R = Math.max(150, r.width * 0.9);
+        const R = Math.max(110, r.width * 0.7);
         let ax = (fx - st.x) * 0.04, ay = (fy - st.y) * 0.04; // spring back home
         if (d < R && d > 0.1) {
-          const f = (1 - d / R) ** 2 * 7;
+          const f = (1 - d / R) ** 2 * 0.9; // a gentle nudge, not a shove
           ax += (dx / d) * f; ay += (dy / d) * f;
         }
-        st.vx = (st.vx + ax) * 0.84; st.vy = (st.vy + ay) * 0.84;
+        st.vx = (st.vx + ax) * 0.8; st.vy = (st.vy + ay) * 0.8;
         st.x += st.vx; st.y += st.vy;
-        const rot = st.vx * 0.6;
+        const rot = st.vx * 0.3;
         s.style.transform = `translate(${st.x.toFixed(1)}px, ${st.y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
       });
     };
@@ -251,7 +263,9 @@ export function Backdrop() {
             height={(h + 8) * d.scale}
             style={{ left: d.left, top: d.top }}
           >
-            <Doodle kind={d.kind} tint={tint} i={i} />
+            <g className="doodle-life">
+              <Doodle kind={d.kind} tint={tint} i={i} />
+            </g>
           </svg>
         );
       })}

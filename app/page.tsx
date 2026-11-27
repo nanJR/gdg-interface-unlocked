@@ -12,10 +12,10 @@ import { FourDots, Asterisk, Hash, Arrow } from "@/components/Shapes";
 import { splitEvents, typeAccent, fmtMonthYear, eventTypes, type Accent } from "@/lib/data";
 
 const community: { label: string; note: string; accent: Accent; href: string; icon: React.ReactNode }[] = [
-  { label: "GDG Chapter Page", note: "RSVPs", accent: "blue", href: "https://example.com/chapter", icon: <GdgMark className="h-7" alt="" /> },
-  { label: "Instagram", note: "Posters and recaps", accent: "red", href: "https://example.com/instagram", icon: <Instagram aria-hidden className="size-8" strokeWidth={1.75} /> },
-  { label: "LinkedIn", note: "Announcements", accent: "yellow", href: "https://example.com/linkedin", icon: <Linkedin aria-hidden className="size-8" strokeWidth={1.75} /> },
-  { label: "GitHub", note: "Workshop code", accent: "green", href: "https://example.com/github", icon: <Github aria-hidden className="size-8" strokeWidth={1.75} /> },
+  { label: "GDG Chapter Page", note: "RSVPs", accent: "blue", href: "https://gdg.community.dev/gdg-on-campus-rv-college-of-engineering-bengaluru-india/", icon: <GdgMark className="h-7" alt="" /> },
+  { label: "Instagram", note: "Posters and recaps", accent: "red", href: "https://www.instagram.com/gdg_rvce/", icon: <Instagram aria-hidden className="size-8" strokeWidth={1.75} /> },
+  { label: "LinkedIn", note: "Announcements", accent: "yellow", href: "https://www.linkedin.com/company/google-developer-groups-rvce/", icon: <Linkedin aria-hidden className="size-8" strokeWidth={1.75} /> },
+  { label: "GitHub", note: "Workshop code", accent: "green", href: "https://github.com/DSCRV", icon: <Github aria-hidden className="size-8" strokeWidth={1.75} /> },
 ];
 
 export default function Home() {
@@ -27,7 +27,6 @@ export default function Home() {
       <Welcome />
       {/* ---------- Hero ---------- */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden px-4 pt-16 md:pt-24">
-        <Asterisk className="pointer-events-none absolute bottom-0 left-[4%] hidden size-10 lg:block" />
         <div className="mx-auto grid max-w-6xl items-center gap-4 md:grid-cols-[1.05fr_1fr] md:gap-12">
           <div>
             <ul className="mb-4 flex flex-wrap gap-2 sm:mb-5" aria-label="What we do">

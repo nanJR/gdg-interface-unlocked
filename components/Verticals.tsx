@@ -37,8 +37,11 @@ export function GuideShape({ id, className = "" }: { id: Vertical["id"]; classNa
         <g>
           <defs>
             <linearGradient id={gid} x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stopColor={B} />
-              <stop offset="1" stopColor={R} />
+              {/* the Gemini CLI icon's gradient: blue, through lavender, to coral red */}
+              <stop offset="0" stopColor="#2a7fff" />
+              <stop offset="0.4" stopColor="#0a8fff" />
+              <stop offset="0.72" stopColor="#a98be8" />
+              <stop offset="1" stopColor="#ee4d5b" />
             </linearGradient>
           </defs>
           <path d="M92 16C97 66 124 93 174 98C124 103 97 130 92 180C87 130 60 103 10 98C60 93 87 66 92 16Z" fill={`url(#${gid})`} />

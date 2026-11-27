@@ -462,3 +462,34 @@ html.nav-transition::view-transition-group(tab-icon-0), html.nav-transition::vie
 .name-strip.has-more { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
 /* snapshots drop backdrop blur, so the header goes solid while the theme sweeps */
 .theme-sweeping .vt-header { background: var(--surface); }
+
+/* each background shape has a small, slow life of its own */
+.doodle-life { transform-box: fill-box; transform-origin: center; }
+.doodles svg[data-kind="globe"] ellipse { transform-box: fill-box; transform-origin: center; animation: globe-turn 9s ease-in-out infinite alternate; }
+@keyframes globe-turn { from { transform: scaleX(1); } to { transform: scaleX(0.3); } }
+.doodles svg[data-kind="circles"] .doodle-fill { animation: circle-glow 4.5s ease-in-out infinite; }
+.doodles svg[data-kind="circles"] .doodle-fill:nth-of-type(2) { animation-delay: 0.6s; }
+.doodles svg[data-kind="circles"] .doodle-fill:nth-of-type(3) { animation-delay: 1.2s; }
+@keyframes circle-glow { 0%, 60%, 100% { fill-opacity: 1; } 30% { fill-opacity: 0.35; } }
+.doodles svg[data-kind="arches"] .doodle-life, .doodles svg[data-kind="cups"] .doodle-life { animation: drift-x 7s ease-in-out infinite alternate; }
+@keyframes drift-x { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+.doodles svg[data-kind="arrow"] .doodle-life { animation: nudge 3.2s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+.doodles svg[data-kind="prompt"] .doodle-life { animation: nudge 4s ease-in-out infinite; }
+.doodles svg[data-kind="braces"] .doodle-life { animation: breathe 6s ease-in-out infinite alternate; }
+@keyframes breathe { from { transform: scaleY(0.95); } to { transform: scaleY(1.04); } }
+.doodles svg[data-kind="sparkle"] .doodle-life { animation: twinkle 7s ease-in-out infinite alternate; }
+@keyframes twinkle { from { transform: rotate(-8deg) scale(0.94); } to { transform: rotate(10deg) scale(1.06); } }
+.doodles svg[data-kind="star"] .doodle-life { animation: spin 24s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.doodles svg[data-kind="puzzle"] .doodle-life { animation: rock 8s ease-in-out infinite alternate; }
+@keyframes rock { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.doodles svg[data-kind="quotes"] .doodle-life, .doodles svg[data-kind="semicolon"] .doodle-life,
+.doodles svg[data-kind="slashes"] .doodle-life, .doodles svg[data-kind="pill"] .doodle-life,
+.doodles svg[data-kind="frame"] .doodle-life { animation: bob 6.5s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .doodles svg .doodle-life, .doodles svg ellipse, .doodles svg .doodle-fill { animation: none !important; }
+}
+/* G, D, G lean from near their feet, like a head tilting onto a shoulder */
+.welcome-tilt { transform-origin: 50% 92%; }
