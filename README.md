@@ -35,14 +35,14 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
   - Search, plus type filter chips (Workshop, Hackathon, Talk and Study Jam) that can be linked to directly with `?type=`.
   - An Upcoming/Past toggle.
   - An event detail page with an "Add to calendar" (.ics) download.
-- **Team:** a "core_team.exe" dialog, then members grouped by team, with avatars in the official GDG on Campus photo frames.
+- **Team:** a "core_team.md" dialog that types out "Meet the core team", then the 13 leads in five groups: Chapter (GDG Lead, Events Lead), Development & Open Source, AI/ML & Cloud, Research, and Contests & CTFs. The Development & Open Source leads sit in a row you can scroll sideways with arrow buttons or a swipe. Each card has a photo frame from the official GDG on Campus template (initials in place of photos), a short bio, and links: LinkedIn for everyone, GitHub for the development and open source leads, LeetCode for the competitive programming lead.
 - **Everywhere**
   - **Theme switch:** the site opens in your system theme. Switching to dark plays a sunset (the sun sinks off the bottom-right corner, night falls down the page and the moon drops in), and switching back plays a sunrise from the left.
   - **Page changes:** they zoom out and slide like a phone's app switcher.
   - **Bottom tab bar on phones.**
   - **Background shapes on wide screens:** quiet, see-through shapes fill the side margins. Some are little terminal windows typing club commands, and some are line doodles from the GDG brand guide. Each one has a tiny, slow animation of its own, and they lean away from your cursor just a little.
 
-Event venues are the Civil, MCA, Chemical and ETE Seminar Halls at RVCE. The event names, dates, people and stats are sample data.
+Event venues are the Civil, MCA, Chemical and ETE Seminar Halls at RVCE. Events start at 4:40 PM or 5 PM IST. The event names, dates, people and profile links are sample data.
 
 ## Run it
 
@@ -62,6 +62,7 @@ npm start       # serve ./out locally
 | `app/` | The pages: `page.tsx` (Home), `events/`, `events/[slug]/`, `team/`, and the global styles in `globals.css` |
 | `lib/data.ts` | All sample content in one place: events, team, verticals |
 | `components/EventCard.tsx`, `ui.tsx` | The one card component, plus the tags, buttons and headings used on every page |
+| `components/TeamCard.tsx`, `TeamScroller.tsx` | Team member cards and the sideways-scrolling row |
 | `components/EventDeck.tsx` | The shuffling hero deck (pausable, still under reduced motion) |
 | `components/Welcome.tsx` | The `<GDG RVCE>` heading and the clickable letter tilts |
 | `components/Backdrop.tsx` | Background shapes in the side margins (terminals and brand-guide doodles) |
