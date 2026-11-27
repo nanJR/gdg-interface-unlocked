@@ -288,19 +288,28 @@ html[data-sweep="dark"]::view-transition-old(page) { animation: night-out 1.4s v
 /* once the sun is past the dots, the moon drops in from above, settles, holds and fades */
 html[data-sweep="dark"]::view-transition-group(moon) { animation: moon-drop 2.3s linear both; }
 
-/* ----- To light: sunrise, the same arc played backwards. The moon lifts away, the sun climbs back
-   up from the bottom-right corner, and daylight rises up the page with it, then the sun fades. ----- */
+/* ----- To light: sunrise. The moon lifts away and the sun rises in the east: it comes up from the
+   bottom-left corner and arcs across the sky to its daytime spot in the upper right, with daylight
+   sweeping across the page from left to right behind it. Then it fades. ----- */
 html[data-sweep="light"]::view-transition-group(moon) { animation: moon-lift 0.7s cubic-bezier(0.4, 0, 1, 1) both; }
 html[data-sweep="light"]::view-transition-group(sun) {
   animation:
-    sun-x 1.4s cubic-bezier(0.25, 0.55, 0.45, 1) 0.2s reverse both,
-    sun-y 1.4s var(--set) 0.2s reverse both,
-    orb-fade 2.3s linear both;
+    rise-x 1.6s cubic-bezier(0.4, 0.1, 0.55, 0.95) 0.15s both,
+    rise-y 1.6s cubic-bezier(0.15, 0.65, 0.35, 1) 0.15s both,
+    orb-fade 2.4s linear both;
 }
 html[data-sweep="light"]::view-transition-new(sky),
-html[data-sweep="light"]::view-transition-new(page) { animation: day-in 1.4s cubic-bezier(0.2, 0.3, 0.45, 0.95) 0.2s both; }
-html[data-sweep="light"]::view-transition-old(page) { animation: day-out 1.4s cubic-bezier(0.2, 0.3, 0.45, 0.95) 0.2s both; }
+html[data-sweep="light"]::view-transition-new(page) { animation: day-in 1.6s cubic-bezier(0.4, 0.1, 0.55, 0.95) 0.15s both; }
+html[data-sweep="light"]::view-transition-old(page) { animation: day-out 1.6s cubic-bezier(0.4, 0.1, 0.55, 0.95) 0.15s both; }
 
+@keyframes rise-x {
+  from { translate: calc(-6vw - var(--orb) / 2) 0; }
+  to { translate: calc(71vw - var(--orb) / 2) 0; }
+}
+@keyframes rise-y {
+  from { transform: translateY(118vh); }
+  to { transform: translateY(calc(16vh - var(--orb) / 2)); }
+}
 @keyframes sun-x {
   from { translate: calc(71vw - var(--orb) / 2) 0; }
   to { translate: calc(106vw - var(--orb) / 2) 0; }
@@ -324,8 +333,8 @@ html[data-sweep="light"]::view-transition-old(page) { animation: day-out 1.4s cu
 }
 @keyframes night-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes night-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); } }
-@keyframes day-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes day-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes day-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes day-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
 
 /* the welcome heading animates once per page load (Intro adds .welcome-played) */
 .welcome-played .welcome-letter, .welcome-played .welcome-half.welcome-letter, .welcome-played .welcome-lead { animation: none; }

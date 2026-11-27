@@ -10,8 +10,9 @@ import { createPortal, flushSync } from "react-dom";
  *   right-hand margin and off the bottom-right corner. Night falls from the top of the page as it
  *   sinks. Once the sun is past the halfway point, a crescent moon drops in from above, settles in
  *   the upper right, holds for a moment and fades.
- * - Switching to light plays it backwards: the moon lifts away, the sun rises from the bottom-right
- *   corner back up the same arc, and daylight climbs up the page with it.
+ * - Switching to light is a sunrise from the other side, as in the real sky: the moon lifts away
+ *   and the sun comes up from the bottom-left corner, arcing across to its daytime spot in the upper
+ *   right while daylight sweeps across the page from left to right.
  * - Built on the View Transitions API (see globals.css). Browsers without it, and people who prefer
  *   reduced motion, get an instant switch.
  */

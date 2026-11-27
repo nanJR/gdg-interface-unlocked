@@ -33,7 +33,7 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
   - An event detail page with an "Add to calendar" (.ics) download.
 - **Team:** a "core_team.exe" dialog, then members grouped by team, with avatars in the official GDG on Campus photo frames.
 - **Everywhere**
-  - **Theme switch:** the site opens in your system theme. Switching to dark plays a sunset (the sun sinks off the bottom-right corner, night falls down the page and the moon drops in), and switching back plays a sunrise.
+  - **Theme switch:** the site opens in your system theme. Switching to dark plays a sunset (the sun sinks off the bottom-right corner, night falls down the page and the moon drops in), and switching back plays a sunrise from the left.
   - **Page changes:** they zoom out and slide like a phone's app switcher.
   - **Bottom tab bar on phones.**
   - **Background shapes on wide screens:** quiet, see-through shapes fill the side margins. Some are little terminal windows typing club commands, and some are line doodles from the GDG brand guide.
