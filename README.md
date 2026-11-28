@@ -23,7 +23,7 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
 
 - **Home**
   - An intro animation that plays once per session.
-  - A `<GDG RVCE>` welcome heading framed by the two halves of the official mark. Click the letters G, D and G to make them tilt, and click the last G to see it shake itself awake.
+  - A "Welcome to GDG RVCE" heading led by the complete official mark. Click the letters G, D and G to make them tilt, and click the last G to see it shake itself awake.
   - A shuffling "Next up" event deck.
   - Upcoming events.
   - A stats strip that counts up.
@@ -64,7 +64,7 @@ npm start       # serve ./out locally
 | `components/EventCard.tsx`, `ui.tsx` | The one card component, plus the tags, buttons and headings used on every page |
 | `components/TeamCard.tsx`, `TeamScroller.tsx` | Team member cards and the sideways-scrolling row |
 | `components/EventDeck.tsx` | The shuffling hero deck (pausable, still under reduced motion) |
-| `components/Welcome.tsx` | The `<GDG RVCE>` heading and the clickable letter tilts |
+| `components/Welcome.tsx` | The welcome heading and the clickable letter tilts |
 | `components/Backdrop.tsx` | Background shapes in the side margins (terminals and brand-guide doodles) |
 | `components/Verticals.tsx` | The eight verticals and their scroll-linked guide shapes |
 | `components/ThemeToggle.tsx` | The sunset/sunrise theme switch (View Transitions API, animations in `globals.css`) |
