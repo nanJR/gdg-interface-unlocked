@@ -85,7 +85,7 @@ npm start       # serve ./out locally
 
 - **GDG logo, photo frames and doodles:** the official GDG on Campus brand guide. The logo files are never redrawn or recoloured. On Home, the two halves of the mark wrap the chapter name like code brackets.
 - **RVCE logo:** RV College of Engineering. It is used unaltered in the footer only ("Hosted at").
-- **Dino:** the Chrome dino, the T-rex from Chrome's offline game, © Google. It is used as a mascot (redrawn from its pixel grid), with the chapter leads' OK. It is a mascot, not a product logo.
+- **Dino:** the Chrome dino, the T-rex from Chrome's offline game, © Google.
 - **Type:** Google Sans Flex and Google Sans Code via Google Fonts (SIL Open Font License 1.1).
 - **Icons:** Lucide (ISC License), including the Instagram, LinkedIn and GitHub marks on Home.
 - **Illustrations:** the vertical icons, terminal windows, scroll guides, intro animation and sunset/sunrise theme switch were drawn for this project. The terminal frame's blue-violet-red gradient is a nod to command-line tools like the Gemini CLI. No product logo is used.
