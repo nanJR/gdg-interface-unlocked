@@ -66,7 +66,7 @@ export function EventCard({
           <ModeIcon aria-hidden className="size-[18px] shrink-0" />
           <span>{event.mode === "Online" ? "Online" : event.venue}</span>
         </li>
-        {countdown && !past && <Countdown start={event.start} onFilled={filled} />}
+        {countdown && !past && <Countdown start={event.start} />}
       </ul>
 
       <div className="mt-auto flex flex-wrap gap-2">

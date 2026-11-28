@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Timer } from "lucide-react";
-import { cx } from "./ui";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -10,7 +9,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * seconds digit is constant motion beside the deck, and minutes are all anyone needs to plan.
  * Renders placeholders until mounted (static export, so no hydration mismatch) and hides once the event starts.
  */
-export function Countdown({ start, onFilled = false }: { start: string; onFilled?: boolean }) {
+export function Countdown({ start }: { start: string }) {
   const target = +new Date(start);
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -33,17 +32,11 @@ export function Countdown({ start, onFilled = false }: { start: string; onFilled
       <Timer aria-hidden className="size-[18px] shrink-0" />
       <span>Starts in</span>
       <span className="sr-only">{spoken}</span>
-      <span aria-hidden className="flex items-center gap-1 font-mono text-sm font-semibold">
+      <span aria-hidden className="flex items-center gap-1.5 font-mono text-sm font-semibold">
         {parts.map(([v, u]) => (
-          <span
-            key={u}
-            className={cx(
-              "rounded-md border-2 px-1.5 leading-5 tabular-nums",
-              onFilled ? "border-[var(--a-on)]" : "border-line-soft",
-            )}
-          >
+          <span key={u} className="tabular-nums">
             {v}
-            <span className="ml-0.5 text-xs opacity-80">{u}</span>
+            <span className="text-xs">{u}</span>
           </span>
         ))}
       </span>
