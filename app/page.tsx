@@ -3,6 +3,7 @@ import { ArrowRight, Github, Instagram, Linkedin } from "lucide-react";
 import { GdgMark } from "@/components/Logo";
 import { Faq } from "@/components/Faq";
 import { Welcome } from "@/components/Welcome";
+import { DinoPeek } from "@/components/Dino";
 import { Verticals } from "@/components/Verticals";
 import { Stats } from "@/components/Stats";
 import { EventDeck } from "@/components/EventDeck";
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <>
       <Welcome />
+      <DinoPeek />
       {/* ---------- Hero ---------- */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden px-4 pt-16 md:pt-24">
         <div className="mx-auto grid max-w-6xl items-center gap-4 md:grid-cols-[1.05fr_1fr] md:gap-12">

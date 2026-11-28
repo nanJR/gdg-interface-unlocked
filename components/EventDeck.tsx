@@ -15,7 +15,7 @@ const SLOTS = [
 const INTERVAL = 4500;
 
 /**
- * Hero: a four-colour event deck. The only thing on the site that moves by itself.
+ * Hero: a four-colour event deck. The main thing on the site that moves by itself (besides the brief dino cameos in Dino.tsx).
  * Pausable, pauses on hover/focus and in background tabs, and static for reduced-motion users.
  */
 export function EventDeck({ events }: { events: GdgEvent[] }) {

@@ -24,6 +24,7 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
 - **Home**
   - An intro animation that plays once per session.
   - A `<GDG RVCE>` welcome heading framed by the two halves of the official mark. Click the letters G, D and G to make them tilt, and click the last G to see it shake itself awake.
+  - The Chrome dino hops onto the D in "GDG", stomps it into the ground, looks around, and gets launched off-screen when the D springs back (once per visit). Every so often it also peeks in, see-through, from the left edge and blinks at you. Both are skipped under reduced motion.
   - A shuffling "Next up" event deck, with a "Starts in" countdown (days, hours, minutes) on the next event.
   - Upcoming events.
   - A stats strip that counts up.
@@ -81,6 +82,7 @@ npm start       # serve ./out locally
 
 - **GDG logo and photo frames:** Google Images.
 - **RVCE logo:** RV College of Engineering. It is used unaltered in the footer only ("Hosted at").
+- **Dino:** the Chrome dino, the T-rex from Chrome's offline game, © Google. It is used as a mascot (redrawn from its pixel grid), with the chapter leads' OK. It is a mascot, not a product logo.
 - **Type:** Google Sans Flex and Google Sans Code via Google Fonts (SIL Open Font License 1.1).
 - **Icons:** Lucide (ISC License), including the Instagram, LinkedIn and GitHub marks on Home.
 - **Illustrations:** the vertical icons, terminal windows, scroll guides, intro animation and sunset/sunrise theme switch were drawn for this project. The terminal frame's blue-violet-red gradient is a nod to command-line tools like the Gemini CLI. No product logo is used.
