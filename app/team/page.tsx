@@ -30,7 +30,7 @@ export default function TeamPage() {
               <Braces left="blue" right="red"><TypeTitle text="Meet the core team" /></Braces>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
-              Students who give up their Saturdays so you can learn something new. Say Hi at any event.
+              Students who give up their evenings so you can learn something new. Say Hi at any event.
             </p>
           </div>
         </div>

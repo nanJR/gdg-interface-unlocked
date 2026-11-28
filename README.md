@@ -42,7 +42,7 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
   - **Bottom tab bar on phones.**
   - **Background shapes on wide screens:** quiet, see-through shapes fill the side margins. Some are little terminal windows typing club commands, and some are line doodles from the GDG brand guide. Each one has a tiny, slow animation of its own, and they lean away from your cursor just a little.
 
-Event venues are the Civil, MCA, Chemical and ETE Seminar Halls at RVCE. Events start at 4:40 PM or 5 PM IST. The event names, dates, people and profile links are sample data.
+Event venues are the Civil, MCA, Chemical and ETE Seminar Halls at RVCE. Events run on weekdays and start at 4:40 PM or 5 PM IST (only the start time is shown). The event names, dates, people and profile links are sample data.
 
 ## Run it
 
