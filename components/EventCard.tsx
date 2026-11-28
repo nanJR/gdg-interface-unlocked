@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalendarDays, Clock, MapPin, Globe, ArrowRight } from "lucide-react";
 import { Card, Tag, ButtonLink, cx } from "./ui";
+import { Countdown } from "./Countdown";
 import { fmtDay, fmtTime, fmtMonthYear, typeAccent, type GdgEvent } from "@/lib/data";
 
 export function EventCard({
@@ -11,6 +12,7 @@ export function EventCard({
   headingLevel = 3,
   className,
   interactive = true,
+  countdown = false,
 }: {
   event: GdgEvent;
   variant?: "filled" | "outlined";
@@ -19,6 +21,8 @@ export function EventCard({
   headingLevel?: 2 | 3;
   className?: string;
   interactive?: boolean;
+  /** show a "Starts in" countdown (used on the hero deck's next-up card) */
+  countdown?: boolean;
 }) {
   const accent = typeAccent[event.type];
   const H = `h${headingLevel}` as "h2" | "h3";
@@ -62,6 +66,7 @@ export function EventCard({
           <ModeIcon aria-hidden className="size-[18px] shrink-0" />
           <span>{event.mode === "Online" ? "Online" : event.venue}</span>
         </li>
+        {countdown && !past && <Countdown start={event.start} onFilled={filled} />}
       </ul>
 
       <div className="mt-auto flex flex-wrap gap-2">

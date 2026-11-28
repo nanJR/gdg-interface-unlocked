@@ -66,7 +66,7 @@ export function EventDeck({ events }: { events: GdgEvent[] }) {
       onBlurCapture={(e) => { if (!root.current?.contains(e.relatedTarget as Node)) setHovered(false); }}
     >
       <h3 className="sr-only">Next events</h3>
-      <div className="relative mx-auto h-[410px] w-full max-w-[min(400px,calc(100%-24px))] sm:h-[430px]">
+      <div className="relative mx-auto h-[440px] w-full max-w-[min(400px,calc(100%-24px))] sm:h-[430px]">
         {deck.map((ev, i) => {
           const slot = order.indexOf(i);
           const isFront = slot === 0;
@@ -84,6 +84,7 @@ export function EventDeck({ events }: { events: GdgEvent[] }) {
                 interactive={false}
                 headingLevel={3}
                 label={i === 0 ? "Next up" : "Coming up"}
+                countdown={i === 0}
                 className="shadow-lift"
               />
             </div>

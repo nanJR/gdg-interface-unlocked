@@ -24,7 +24,7 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
 - **Home**
   - An intro animation that plays once per session.
   - A `<GDG RVCE>` welcome heading framed by the two halves of the official mark. Click the letters G, D and G to make them tilt, and click the last G to see it shake itself awake.
-  - A shuffling "Next up" event deck.
+  - A shuffling "Next up" event deck, with a "Starts in" countdown (days, hours, minutes) on the next event.
   - Upcoming events.
   - A stats strip that counts up.
   - The eight club verticals, with scroll-linked guide shapes.
