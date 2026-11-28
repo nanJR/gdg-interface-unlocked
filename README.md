@@ -24,8 +24,8 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
 - **Home**
   - An intro animation that plays once per session.
   - A `<GDG RVCE>` welcome heading framed by the two halves of the official mark. Click the letters G, D and G to make them tilt, and click the last G to see it shake itself awake.
-  - The Chrome dino hops onto the D in "GDG" three times, squashing it a little lower each time, looks around, and gets launched off-screen when the D springs back (once per visit). Every so often it also peeks in, see-through, from the left edge and blinks at you. Both are skipped under reduced motion.
-  - A shuffling "Next up" event deck, with a "Starts in" countdown (days, hours, minutes) on the next event.
+  - The Chrome dino hops onto the D in "GDG" three times, squashing it a little lower each time, looks around, and gets launched off-screen when the D springs back (once per visit). On desktop it also leans in, see-through, from the left edge 15 to 23 seconds after the page opens and then every 40 to 70 seconds, and blinks at you. Both are skipped under reduced motion.
+  - A shuffling "Next up" event deck, with a "Starts in" countdown on the next event. It shows days, hours and minutes, with no ticking seconds, and disappears once the event starts.
   - Upcoming events.
   - A stats strip that counts up.
   - The eight club verticals, with scroll-linked guide shapes.
@@ -40,7 +40,7 @@ My entry for **Interface Unlocked**, the GDG RVCE UI challenge. It has three pag
 - **Everywhere**
   - **Theme switch:** the site opens in your system theme. Switching to dark plays a sunset (the sun sinks off the bottom-right corner, night falls down the page and the moon drops in), and switching back plays a sunrise from the left.
   - **Page changes:** they zoom out and slide like a phone's app switcher.
-  - **Bottom tab bar on phones.**
+  - **Bottom tab bar on phones**, and the header shortens to "GDG on Campus RVCE" so the name never gets cut off.
   - **Background shapes on wide screens:** quiet, see-through shapes fill the side margins. Some are little terminal windows typing club commands, and some are line doodles from the GDG brand guide. Each one has a tiny, slow animation of its own, and they lean away from your cursor just a little.
 
 Event venues are the Civil, MCA, Chemical and ETE Seminar Halls at RVCE. Events run on weekdays and start at 4:40 PM or 5 PM IST (only the start time is shown). The event names, dates, people and profile links are sample data.
@@ -66,6 +66,8 @@ npm start       # serve ./out locally
 | `components/TeamCard.tsx`, `TeamScroller.tsx` | Team member cards and the sideways-scrolling row |
 | `components/EventDeck.tsx` | The shuffling hero deck (pausable, still under reduced motion) |
 | `components/Welcome.tsx` | The `<GDG RVCE>` heading and the clickable letter tilts |
+| `components/Dino.tsx` | The Chrome dino: the Pixar-style hop on the D (one sampled Web Animations timeline) and the see-through peek from the left |
+| `components/Countdown.tsx` | The "Starts in" countdown on the next-up card |
 | `components/Backdrop.tsx` | Background shapes in the side margins (terminals and brand-guide doodles) |
 | `components/Verticals.tsx` | The eight verticals and their scroll-linked guide shapes |
 | `components/ThemeToggle.tsx` | The sunset/sunrise theme switch (View Transitions API, animations in `globals.css`) |
@@ -76,11 +78,12 @@ npm start       # serve ./out locally
 
 - **Navigation:** a skip link, visible focus rings, `aria-current` on the nav, and every control at least 48px tall.
 - **Images and shapes:** alt text on logos, and decorative shapes are hidden from screen readers.
-- **Motion:** with reduced motion turned on, nothing moves by itself. The intro, theme sweep, page transitions and background animations are all switched off.
+- **Motion:** with reduced motion turned on, nothing moves by itself. The intro, theme sweep, page transitions, background animations and the dino are all switched off. Each dino peek lasts under 5 seconds and never runs in a background tab.
+- **Screen readers:** the countdown is read as a sentence ("1 day, 19 hours, 55 minutes"), and the dino is decorative and hidden from them.
 
 ## Credits
 
-- **GDG logo and photo frames:** Google Images.
+- **GDG logo, photo frames and doodles:** the official GDG on Campus brand guide. The logo files are never redrawn or recoloured. On Home, the two halves of the mark wrap the chapter name like code brackets.
 - **RVCE logo:** RV College of Engineering. It is used unaltered in the footer only ("Hosted at").
 - **Dino:** the Chrome dino, the T-rex from Chrome's offline game, © Google. It is used as a mascot (redrawn from its pixel grid), with the chapter leads' OK. It is a mascot, not a product logo.
 - **Type:** Google Sans Flex and Google Sans Code via Google Fonts (SIL Open Font License 1.1).
