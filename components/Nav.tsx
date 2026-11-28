@@ -59,8 +59,7 @@ function ChapterName() {
       ref={ref}
       className={cx("name-strip min-w-0 overflow-hidden text-base font-medium leading-tight whitespace-nowrap text-g-gray md:text-lg", more && "has-more")}
     >
-      <span className="md:hidden">GDG on Campus RVCE</span>
-      <span className="hidden md:inline">GDG on Campus @ RV College of Engineering</span>
+      GDG on Campus @ RV College of Engineering
     </span>
   );
 }

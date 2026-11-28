@@ -3,7 +3,8 @@
 import { useRef, type CSSProperties } from "react";
 
 /* "GDG" in a gray a step darker than "Welcome to"; "RVCE" in Google colours (R blue, V red, C yellow, E green).
-   The official GDG mark sits whole in front of the name, exactly as supplied: never cropped, split or redrawn. */
+   The two halves of the official GDG mark wrap the name like code: <GDG RVCE>.
+   The mark file is shown as supplied; each side is simply cropped by its frame (CSS overflow), never redrawn. */
 const words: { ch: string; c: string }[][] = [
   [..."GDG"].map((ch) => ({ ch, c: "var(--title-gray)" })),
   [
@@ -14,11 +15,32 @@ const words: { ch: string; c: string }[][] = [
   ],
 ];
 
-/* The official mark, whole and unaltered (brand guide: use the logo only in its supplied formats). */
-function Mark() {
+/* Each half is the official mark cropped by a fixed-width frame (CSS overflow), never redrawn. */
+const W = 0.84; // visible width of each half, in em
+const MARKS = {
+  // the full-colour mark reads well on both backgrounds, so the same file is used in both themes:
+  // no swap (and no shape change) when the theme switches
+  light: { src: "/brand/gdg-mark.png", h: 0.95, inset: 0, cls: "" },
+};
+
+function Half({ side, i }: { side: "left" | "right"; i: number }) {
   return (
-    <span className="welcome-letter welcome-half" style={{ "--i": 0, "--from": "-24px" } as CSSProperties}>
-      <img draggable={false} src="/brand/gdg-mark.png" alt="" className="block max-w-none" style={{ height: "0.95em", width: "auto" }} />
+    <span className="welcome-letter welcome-half" style={{ "--i": i, "--from": side === "left" ? "-24px" : "24px" } as CSSProperties}>
+      <span className="relative inline-block overflow-hidden align-middle" style={{ height: "0.95em", width: `${W}em` }}>
+        {(["light"] as const).map((k) => {
+          const m = MARKS[k];
+          return (
+            <img
+              key={k}
+              draggable={false}
+              src={m.src}
+              alt=""
+              className={`absolute top-0 max-w-none ${m.cls}`}
+              style={{ height: `${m.h}em`, width: "auto", [side]: `${-m.inset}em` }}
+            />
+          );
+        })}
+      </span>
     </span>
   );
 }
@@ -82,7 +104,7 @@ export function Welcome() {
           Welcome to
         </span>
         <span aria-hidden className="welcome-row mt-4 md:mt-6">
-          <Mark />
+          <Half side="left" i={0} />
           {words.map((w, wi) => (
             <span key={wi} className="welcome-word">
               {w.map(({ ch, c }, li) => {
@@ -102,6 +124,7 @@ export function Welcome() {
               })}
             </span>
           ))}
+          <Half side="right" i={0} />
         </span>
       </h1>
     </section>
