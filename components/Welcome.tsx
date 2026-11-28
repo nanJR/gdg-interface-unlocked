@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useRef, type CSSProperties } from "react";
-import { DinoHop, DinoRest } from "./Dino";
+import { DinoHop } from "./Dino";
 
 /* "GDG" in a gray a step darker than "Welcome to"; "RVCE" in Google colours (R blue, V red, C yellow, E green).
    The two halves of the official GDG mark wrap the name like code: <GDG RVCE>.
@@ -97,7 +97,6 @@ function useHeadTilt() {
 export function Welcome() {
   const tilt = useHeadTilt();
   const row = useRef<HTMLSpanElement>(null);
-  const rest = useRef<HTMLSpanElement>(null);
   const letter = useCallback((k: number) => tilt.letters.current[k] ?? null, [tilt.letters]);
   let i = 1;
   return (
@@ -108,7 +107,7 @@ export function Welcome() {
           Welcome to
         </span>
         <span ref={row} aria-hidden className="welcome-row relative mt-4 md:mt-6">
-          <DinoHop rowRef={row} letterRef={letter} restRef={rest} />
+          <DinoHop rowRef={row} letterRef={letter} />
           <Half side="left" i={0} />
           {words.map((w, wi) => (
             <span key={wi} className="welcome-word">
@@ -124,7 +123,6 @@ export function Welcome() {
                     style={{ "--i": n, "--c": c } as CSSProperties}
                   >
                     {ch}
-                    {gdg && li === 1 && <DinoRest ref={rest} />}
                   </span>
                 );
               })}

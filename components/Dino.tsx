@@ -1,5 +1,5 @@
 "use client";
-import { forwardRef, useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 /*
  * The Chrome dino (Google's offline-game mascot; the club leads OK'd mascots, not product logos),
@@ -64,19 +64,16 @@ type Pose = { x: number; y: number; rot: number; sx: number; sy: number; op: num
 /**
  * Home's welcome heading, Pixar-lamp style: the Chrome dino pops up on the first G, hops onto the D and
  * stomps it a little flatter with each of three hops, looks around and blinks, and the D springs back and
- * launches it into the sky. A few seconds later it floats back down and settles into the D's bowl to lounge
- * (see DinoRest). Every frame comes from one function of time, sampled into a single Web Animation per
- * element, so the whole thing runs on the compositor with no gaps between steps. Plays once per session;
- * after that, and under reduced motion, the dino is simply already resting in the D.
+ * launches it into the sky. Every frame comes from one function of time, sampled into a single Web Animation per
+ * element, so the whole thing runs on the compositor with no gaps between steps. Plays once per session,
+ * never under reduced motion.
  */
 export function DinoHop({
   rowRef,
   letterRef,
-  restRef,
 }: {
   rowRef: RefObject<HTMLElement | null>;
   letterRef: (i: number) => HTMLElement | null;
-  restRef: RefObject<HTMLElement | null>;
 }) {
   const outer = useRef<HTMLSpanElement>(null);
   const inner = useRef<HTMLSpanElement>(null);
@@ -84,20 +81,16 @@ export function DinoHop({
 
   useEffect(() => {
     let cancelled = false;
-    const rest = restRef.current;
     let played = false;
     try { played = !!sessionStorage.getItem("dinoHop"); } catch {}
-    if (played || reducedMotion() || typeof document.body.animate !== "function") {
-      rest?.classList.add("is-home");
-      return;
-    }
+    if (played || reducedMotion() || typeof document.body.animate !== "function") return;
 
     const run = async () => {
       for (let i = 0; i < 60 && !document.documentElement.classList.contains("welcome-played"); i++) await wait(200);
       await wait(600);
       while (document.hidden) await wait(500);
       const row = rowRef.current, g = letterRef(0), d = letterRef(1), o = outer.current, n = inner.current;
-      if (cancelled || !row || !g || !d || !o || !n || !rest) return;
+      if (cancelled || !row || !g || !d || !o || !n) return;
       try { sessionStorage.setItem("dinoHop", "1"); } catch {}
 
       const fs = parseFloat(getComputedStyle(row).fontSize);
@@ -200,24 +193,10 @@ export function DinoHop({
       o.style.opacity = "0";
       d.style.transformOrigin = "";
 
-      // ---- a little later it floats back down into the D's bowl to lounge ----
-      await wait(3200);
-      if (cancelled) return;
-      const lift = Math.round(D.top + fs * 1.2);
-      rest.classList.add("is-home");
-      rest.animate(
-        [
-          { transform: `translate(${0.9 * fs}px, ${-lift}px) rotate(-220deg)`, opacity: 1, easing: "cubic-bezier(0.3, 0, 0.3, 1)" },
-          { transform: `translate(${0.25 * fs}px, ${-0.35 * fs}px) rotate(-30deg)`, opacity: 1, offset: 0.62, easing: "cubic-bezier(0.4, 0, 0.6, 1)" },
-          { transform: "translate(0, 2px) rotate(4deg)", offset: 0.85, easing: "ease-out" },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 1900 },
-      );
     };
     run();
     return () => { cancelled = true; };
-  }, [rowRef, letterRef, restRef]);
+  }, [rowRef, letterRef]);
 
   return (
     <span ref={outer} aria-hidden className="pointer-events-none absolute top-0 left-0 z-10 block text-[var(--title-gray)] opacity-0 will-change-transform" style={{ letterSpacing: 0 }}>
@@ -227,28 +206,6 @@ export function DinoHop({
     </span>
   );
 }
-
-/**
- * The dino lounging in the bowl of the D: turned to face left and leaned back against the inside curve,
- * like someone in a hammock. In dark mode it is asleep (eyes shut, slow snoring breaths, Zzz drifting up);
- * in light mode it is just chilling, breathing and blinking. All CSS, so switching theme just changes the mood.
- */
-export const DinoRest = forwardRef<HTMLSpanElement>(function DinoRest(_, ref) {
-  return (
-    <span ref={ref} aria-hidden className="dino-rest">
-      <span className="dino-rest-pose">
-        <span className="dino-rest-breathe">
-          <DinoSprite crisp={false} className="block h-auto w-full" />
-        </span>
-      </span>
-      <span className="dino-zzz">
-        <span>z</span>
-        <span>z</span>
-        <span>Z</span>
-      </span>
-    </span>
-  );
-});
 
 const blink = (lid: SVGRectElement | null, times = 1) =>
   lid?.animate(
@@ -301,7 +258,7 @@ export function DinoPeek() {
     <div
       ref={el}
       aria-hidden
-      className="pointer-events-none fixed top-[34vh] left-0 z-30 hidden w-[clamp(220px,26vw,420px)] text-[var(--title-gray)] opacity-[0.22] md:block"
+      className="pointer-events-none fixed top-[34vh] left-0 z-30 hidden w-[clamp(220px,26vw,420px)] text-[var(--title-gray)] opacity-[0.62] md:block"
       style={{ transform: "translateX(-100%)", transformOrigin: "0% 100%" }}
     >
       <DinoSprite lidRef={lid} className="block h-auto w-full" />
